@@ -90,6 +90,7 @@ $lang['mapa_smer']             = 'To %s';
 $lang['mapa_vozidla']          = 'Vehicles';
 $lang['mapa_poptavka']         = 'runs on request only';
 $lang['mapa_barevne_linky']    = 'Coloured lines';
+$lang['mapa_sedy_podklad']     = 'Grey basemap';
 $lang['mapa_odjezdy']          = 'Departures';
 $lang['mapa_odjezdy_zadne']    = 'Nothing departs here right now.';
 $lang['mapa_jr_nedostupny']    = 'No timetable is available for today.';
