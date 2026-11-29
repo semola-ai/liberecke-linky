@@ -206,3 +206,15 @@ $lang['nav_navod_html'] = <<<'HTML'
 </details>
 HTML;
 $lang['nav_mapy_btn'] = 'Navigate in Mapy.com';
+
+// network maps page (plany.php, list in obsah/plany.json)
+$lang['plany_nav']        = 'Network maps';
+$lang['plany_titulek']    = 'Historical network maps of Liberec public transport | Liberec Routes';
+$lang['plany_popis']      = 'Historical network maps of public transport in Liberec and Jablonec n. N. since 1906, period lists of lines and tram network plans to download.';
+$lang['plany_nadpis']     = 'Network maps and period overviews';
+$lang['plany_intro']      = 'Historical network maps, lists of lines and tram network plans. Click to open the full scan.';
+$lang['plany_skok']       = 'Period';
+$lang['plany_pred1970']   = 'Before 1970';
+$lang['plany_desetileti'] = '%s–%s';
+$lang['plany_bez_data']   = 'Undated';
+$lang['plany_odkaz_mapa'] = 'period maps';

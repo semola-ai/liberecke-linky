@@ -294,6 +294,7 @@ $legend = array_values(array_filter($legend, static function ($it) use (&$seenLe
         <a href="<?= $esc($navHref('')) ?>"><?= $esc($lang['prehled_nav'] ?? $lang['prehled']) ?></a>
         <a<?= $isSnapshot ? '' : ' class="current"' ?> href="<?= $esc($navHref('mapa')) ?>"><?= $esc($lang['mapa_nav'] ?? 'Interaktivní mapa') ?></a>
         <a href="<?= $esc($navHref('navigace')) ?>"><?= $esc($lang['nav_nav'] ?? 'Navigace') ?></a>
+        <a href="<?= $esc($navHref('plany')) ?>"><?= $esc($lang['plany_nav'] ?? 'Plány sítě') ?></a>
         <?php if ($snapRoky): ?>
         <details class="nadpis-drop<?= $isSnapshot ? ' is-current' : '' ?>">
           <summary><?= $esc($isSnapshot ? $snapRok : ($lang['mapa_snap_nav'] ?? 'Historie')) ?></summary>
@@ -340,6 +341,9 @@ $legend = array_values(array_filter($legend, static function ($it) use (&$seenLe
   <div class="ms-snapbadge">
     <?= $esc(sprintf($lang['mapa_snap_badge'] ?? 'Historická síť %s', $snapLabel)) ?>
     · <a href="<?= $esc(ll_url('mapa', null, $l)) ?>"><?= $esc($lang['mapa_snap_live'] ?? 'živá mapa') ?></a>
+    <?php if (in_array($snapRok, array_map(static fn($p) => substr((string)($p['datum'] ?? ''), 0, 4), json_decode((string)@file_get_contents(__DIR__ . '/obsah/plany.json'), true) ?: []), true)): ?>
+    · <a href="<?= $esc(ll_url('plany', null, $l) . '#r' . $snapRok) ?>"><?= $esc($lang['plany_odkaz_mapa'] ?? 'dobové plány') ?></a>
+    <?php endif; ?>
   </div>
   <?php endif; ?>
   <aside id="mapa-sidebar" aria-label="<?= $esc($lang['mapa_linky'] ?? 'Linky') ?>">
