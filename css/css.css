@@ -18,9 +18,19 @@ body{ color: #34495e; background: white; font-family: "Lucida Grande", "Lucida S
 .hlavicka p a { color: white; }
 .hlavicka p a:hover { text-decoration: none; }
 .paticka-wrap { height: auto; }
-.paticka p { color: #F9F8E6; background: #23475f; font-size: 11px; padding: 18px 20px; margin: 0 -20px; width: 100%; border-top: 2px solid rgb(70,68,28); vertical-align: middle; text-align: center; line-height: 1.6; }
+/* Patička (scripts/paticka.php): vlevo spolupracovníci a odkazy, vpravo autor webu (jako na webu Tridente) */
+.paticka, .paticka.container { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap;
+  color: #F9F8E6; background: #23475f; border-top: 2px solid rgb(70,68,28); padding: 18px 20px !important; box-sizing: border-box; }
+.paticka p { margin: 0; color: #F9F8E6; font-size: 12px; line-height: 1.6; }
 .paticka p a { color: white; }
 .paticka p a:hover { text-decoration: none; }
+.paticka-text { flex: 1 1 420px; text-align: left; }
+.paticka-autor { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; font-size: 14px !important; }
+.paticka-autor .semola { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.28);
+  border-radius: 10px; color: #fff; text-decoration: none; font-size: 17px; font-weight: 700; white-space: nowrap; }
+.paticka-autor .semola:hover { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.06); }
+.paticka-autor .semola .ai { color: #d4a72c; }
+@media (max-width: 640px) { .paticka-autor { flex: 1 1 100%; } }
 .hlavninadpis {width: 100%; float:left;}
 
 /* horní hlavička: název (kapitálky) | přepínač Přehled / Interaktivní mapa */

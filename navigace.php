@@ -13,7 +13,7 @@ require_once __DIR__ . "/scripts/variableCheck.php"; // nastaví $l, $lang, $jaz
 require_once __DIR__ . "/scripts/fce.php";
 
 $__appBase = isset($appBasePath) ? rtrim((string)$appBasePath, '/') : '';
-$faviconHref = $__appBase === '' ? '/favicon.png' : $__appBase . '/favicon.png';
+$faviconHref = '/favicon.png';   // ikona blogu tomaskrupicka.cz, jehož jsou liberecké linky součástí
 $asset = static function (string $p) use ($__appBase): string {
     return ($__appBase === '' ? '' : $__appBase) . '/' . ltrim($p, '/');
 };
@@ -235,11 +235,7 @@ usort($sortedLines, static function ($a, $b) {
   <?php endif; ?>
 </main>
 
-<div class="roztahovak-modry paticka-wrap">
-  <div class="paticka container">
-    <p><?= $lang['paticka'] ?></p>
-  </div>
-</div>
+<?php require __DIR__ . '/scripts/paticka.php'; ?>
 
 <?php if ($lineKey !== null): ?>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>

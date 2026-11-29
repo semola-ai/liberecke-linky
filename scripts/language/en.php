@@ -5,7 +5,7 @@
 $lang['titulekstranky'] = "Liberec Routes — interactive transit map, line overviews, history, videos";
 $lang['popisstranky']   = "Liberec Routes — interactive transit map, line overviews, history, videos";
 $lang['hlavninadpis']   = "Liberec Routes";
-$lang['paticka']        = "Contributors: <a style='color:white' target='_blank' href='http://www.boveraclub.com/'>Boveraclub (historical records)</a>, <a style='color:white' target='_blank' href='https://www.youtube.com/channel/UCDnTRePslg2t4wC5MNPKOjQ/'>Liberecká podniková (videos, proofreading)</a>, Tomáš Krupička Sr. (local facts) and others.<br><a style='color:white' target='_blank' href='https://tomaskrupicka.cz/dopravak/kazda-linka-ma-sve-kouzlo/'>Project idea</a> · <a style='color:white' target='_blank' rel='noopener' href='https://github.com/Grupislav/Liberecke-linky'>Source code (GitHub)</a> · <a style='color:white' target='_blank' href='https://tomaskrupicka.cz/'>Blog</a>.";
+$lang['paticka']        = "Contributors: <a style='color:white' target='_blank' href='http://www.boveraclub.com/'>Boveraclub (historical records)</a>, <a style='color:white' target='_blank' href='https://www.youtube.com/channel/UCDnTRePslg2t4wC5MNPKOjQ/'>Liberecká podniková (videos, proofreading)</a>, Tomáš Krupička Sr. and others.<br><a style='color:white' target='_blank' href='https://tomaskrupicka.cz/dopravak/kazda-linka-ma-sve-kouzlo/'>Project idea</a> · <a style='color:white' target='_blank' rel='noopener' href='https://github.com/semola-ai/liberecke-linky'>Source code (GitHub)</a> · <a style='color:white' target='_blank' href='https://tomaskrupicka.cz/'>Blog</a>.";
 
 // tabs
 $lang['prehled']       = "Overview";
@@ -88,6 +88,7 @@ $lang['mapa_akt_mimo']         = 'currently out of service';
 $lang['mapa_zanikla']          = 'former stop';
 $lang['mapa_smer']             = 'To %s';
 $lang['mapa_vozidla']          = 'Vehicles';
+$lang['mapa_poptavka']         = 'runs on request only';
 $lang['mapa_barevne_linky']    = 'Coloured lines';
 $lang['mapa_odjezdy']          = 'Departures';
 $lang['mapa_odjezdy_zadne']    = 'Nothing departs here right now.';
@@ -218,3 +219,5 @@ $lang['plany_pred1970']   = 'Before 1970';
 $lang['plany_desetileti'] = '%s–%s';
 $lang['plany_bez_data']   = 'Undated';
 $lang['plany_odkaz_mapa'] = 'period maps';
+
+$lang['paticka_semola'] = 'Website built and maintained by';

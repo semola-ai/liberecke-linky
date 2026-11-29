@@ -6,7 +6,7 @@ require_once __DIR__ . "/scripts/variableCheck.php"; // nastaví $l, $lang, $jaz
 require_once __DIR__ . "/scripts/fce.php";
 
 $__appBase = isset($appBasePath) ? rtrim((string)$appBasePath, '/') : '';
-$faviconHref = $__appBase === '' ? '/favicon.png' : $__appBase . '/favicon.png';
+$faviconHref = '/favicon.png';   // ikona blogu tomaskrupicka.cz, jehož jsou liberecké linky součástí
 $asset = static function (string $p) use ($__appBase): string {
     return ($__appBase === '' ? '' : $__appBase) . '/' . ltrim($p, '/');
 };
@@ -143,10 +143,6 @@ $__roky = [];   // první karta daného roku dostane kotvu #r<rok> (odkazy z his
   <?php endforeach; ?>
 </main>
 
-<div class="roztahovak-modry paticka-wrap">
-  <div class="paticka container">
-    <p><?= $lang['paticka'] ?></p>
-  </div>
-</div>
+<?php require __DIR__ . '/scripts/paticka.php'; ?>
 </body>
 </html>

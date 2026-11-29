@@ -5,7 +5,7 @@
 $lang['titulekstranky'] = "Liberecké linky — interaktivní mapa MHD, přehledy, historie, videozáznamy";
 $lang['popisstranky']   = "Liberecké linky — interaktivní mapa MHD, přehledy, historie, videozáznamy";
 $lang['hlavninadpis']   = "Liberecké linky";
-$lang['paticka']        = "Spolupracovali: <a style='color:white' target='_blank' href='http://www.boveraclub.com/'>Boveraclub (historické záznamy)</a>, <a style='color:white' target='_blank' href='https://www.youtube.com/channel/UCDnTRePslg2t4wC5MNPKOjQ/'>Liberecká podniková (videozáznamy, korektury)</a>, Tomáš Krupička st. (doplnění a korektura místopisných údajů) a další.<br><a style='color:white' target='_blank' href='https://tomaskrupicka.cz/dopravak/kazda-linka-ma-sve-kouzlo/'>Smysl projektu</a> · <a style='color:white' target='_blank' rel='noopener' href='https://github.com/Grupislav/Liberecke-linky'>Zdrojový kód (GitHub)</a> · <a style='color:white' target='_blank' href='https://tomaskrupicka.cz/'>Blog</a>.";
+$lang['paticka']        = "Spolupracovali: <a style='color:white' target='_blank' href='http://www.boveraclub.com/'>Boveraclub (historické záznamy)</a>, <a style='color:white' target='_blank' href='https://www.youtube.com/channel/UCDnTRePslg2t4wC5MNPKOjQ/'>Liberecká podniková (videozáznamy, korektury)</a>, Tomáš Krupička st. a další.<br><a style='color:white' target='_blank' href='https://tomaskrupicka.cz/dopravak/kazda-linka-ma-sve-kouzlo/'>Smysl projektu</a> · <a style='color:white' target='_blank' rel='noopener' href='https://github.com/semola-ai/liberecke-linky'>Zdrojový kód (GitHub)</a> · <a style='color:white' target='_blank' href='https://tomaskrupicka.cz/'>Blog</a>.";
 
 // tabs
 $lang['prehled']       = "Přehled";
@@ -88,6 +88,7 @@ $lang['mapa_akt_mimo']         = 'aktuálně mimo provoz';
 $lang['mapa_zanikla']          = 'zaniklá zastávka';
 $lang['mapa_smer']             = 'Směr %s';
 $lang['mapa_vozidla']          = 'Vozidla';
+$lang['mapa_poptavka']         = 'jede jen na objednání';
 $lang['mapa_barevne_linky']    = 'Barevné linky';
 $lang['mapa_odjezdy']          = 'Odjezdy';
 $lang['mapa_odjezdy_zadne']    = 'Odsud teď nic nejede.';
@@ -218,3 +219,5 @@ $lang['plany_pred1970']   = 'Před rokem 1970';
 $lang['plany_desetileti'] = '%s–%s';
 $lang['plany_bez_data']   = 'Bez data';
 $lang['plany_odkaz_mapa'] = 'dobové plány';
+
+$lang['paticka_semola'] = 'Web vytvořila a spravuje';

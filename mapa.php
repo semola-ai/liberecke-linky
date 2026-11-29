@@ -7,7 +7,7 @@ require_once __DIR__ . "/scripts/variableCheck.php"; // nastaví $l, $lang, $jaz
 require_once __DIR__ . "/scripts/fce.php";
 
 $__appBase  = isset($appBasePath) ? rtrim((string)$appBasePath, '/') : '';
-$faviconHref = $__appBase === '' ? '/favicon.png' : $__appBase . '/favicon.png';
+$faviconHref = '/favicon.png';   // ikona blogu tomaskrupicka.cz, jehož jsou liberecké linky součástí
 $asset = static function (string $p) use ($__appBase): string {
     return ($__appBase === '' ? '' : $__appBase) . '/' . ltrim($p, '/');
 };
@@ -57,6 +57,7 @@ $jsLang = [
     'formerStop'  => $lang['mapa_zanikla']         ?? 'zaniklá zastávka',
     'dirLabel'    => $lang['mapa_smer']            ?? 'Směr %s',
     'vehicles'    => $lang['mapa_vozidla']         ?? 'Vozidla',
+    'vehDemand'   => $lang['mapa_poptavka']        ?? 'jede jen na objednání',
     'colorLines'  => $lang['mapa_barevne_linky']   ?? 'Barevné linky',
     'grpOper'     => $lang['provoznilinky']        ?? 'Provozované linky',
     'grpAkt'      => $lang['linky_akt_mimo']       ?? 'Aktuálně mimo provoz',
@@ -395,11 +396,7 @@ $legend = array_values(array_filter($legend, static function ($it) use (&$seenLe
 <?php endif; ?>
 
 <?php // ── PATIČKA ───────────────────────────────────────────────────────── ?>
-<div class="roztahovak-modry paticka-wrap">
-  <div class="paticka container">
-    <p><?= $lang['paticka'] ?></p>
-  </div>
-</div>
+<?php require __DIR__ . '/scripts/paticka.php'; ?>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
