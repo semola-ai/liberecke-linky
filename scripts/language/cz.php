@@ -90,6 +90,7 @@ $lang['mapa_smer']             = 'Směr %s';
 $lang['mapa_vozidla']          = 'Vozidla';
 $lang['mapa_poptavka']         = 'jede jen na objednání';
 $lang['mapa_barevne_linky']    = 'Barevné linky';
+$lang['mapa_sedy_podklad']     = 'Šedý podklad';
 $lang['mapa_odjezdy']          = 'Odjezdy';
 $lang['mapa_odjezdy_zadne']    = 'Odsud teď nic nejede.';
 $lang['mapa_jr_nedostupny']    = 'Jízdní řád pro dnešek není k dispozici.';

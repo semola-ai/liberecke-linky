@@ -71,6 +71,7 @@
   var stopIndexById = {};        // id stanice -> index ve `stops` (= index v timetable)
   var vehLayer = null;           // vrstva vozidel
   var vehOn = true;              // přepínač zobrazení vozidel
+  var grayBase = document.body.classList.contains("mapa-sedy");   // přepínač: tlumený šedý podklad (živá mapa ano, historická ne)
   var colorLines = SNAP;         // přepínač: obarvit provozní linky (jinak šedá síť).
                                  // U snapshotu zapnuto: síť je celá dobová, není proti čemu
                                  // ji zešedit, a barvy linek jsou tam hlavní informace.
@@ -397,7 +398,9 @@
             '<label><input type="checkbox" data-t="veh"' + (vehOn ? " checked" : "") + "> " +
             esc(T.vehicles || "Vozidla") + "</label>") +
           '<label><input type="checkbox" data-t="col"' + (colorLines ? " checked" : "") + "> " +
-          esc(T.colorLines || "Barevné linky") + "</label>";
+          esc(T.colorLines || "Barevné linky") + "</label>" +
+          '<label><input type="checkbox" data-t="gray"' + (grayBase ? " checked" : "") + "> " +
+          esc(T.grayBase || "Šedý podklad") + "</label>";
         L.DomEvent.disableClickPropagation(div);
         var veh = div.querySelector('[data-t="veh"]');
         if (veh) veh.addEventListener("change", function () {
@@ -407,6 +410,8 @@
         });
         var col = div.querySelector('[data-t="col"]');
         col.addEventListener("change", function () { colorLines = col.checked; refreshRouteStyles(); });
+        var gray = div.querySelector('[data-t="gray"]');
+        gray.addEventListener("change", function () { grayBase = gray.checked; document.body.classList.toggle("mapa-sedy", grayBase); });
         return div;
       }
     });
