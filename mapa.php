@@ -12,24 +12,17 @@ $asset = static function (string $p) use ($__appBase): string {
     return ($__appBase === '' ? '' : $__appBase) . '/' . ltrim($p, '/');
 };
 
-function keep_params(array $extra = []): string {
-    $params = $_GET;
-    foreach ($extra as $k => $v) $params[$k] = $v;
-    return '?' . http_build_query($params);
-}
 
 $esc = static function ($s) {
     return htmlspecialchars((string)$s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 };
 
 $__host = $_SERVER['HTTP_HOST'] ?? 'tomaskrupicka.cz';
-$__req  = $_SERVER['REQUEST_URI'] ?? '';
-$__path = $__req !== ''
-    ? preg_replace('/\?.*/', '', $__req)
-    : ($__appBase === '' ? '/mapa' : $__appBase . '/mapa');
-// Absolutní URL pro daný jazyk (cz = výchozí, bez ?ja). Pro canonical i hreflang.
-$__seoUrl = static function (string $langCode) use ($__host, $__path): string {
-    return 'https://' . $__host . $__path . ($langCode !== 'cz' ? '?ja=' . rawurlencode($langCode) : '');
+// Stránka mapy: „mapa“ nebo „mapa/<rok>“ (historická síť).
+$__page = 'mapa' . ((isset($_GET['rok']) && preg_match('/^[0-9]{4}$/', (string)$_GET['rok'])) ? '/' . $_GET['rok'] : '');
+// Absolutní URL pro daný jazyk (cz = výchozí, en pod /en/). Pro canonical i hreflang.
+$__seoUrl = static function (string $langCode) use ($__host, $__page): string {
+    return 'https://' . $__host . ll_url($__page, null, $langCode);
 };
 $canonical = $__seoUrl($l);
 
@@ -116,12 +109,9 @@ foreach ((array)@scandir(__DIR__ . '/mapa-assets/data') as $__d) {
 }
 rsort($snapRoky, SORT_STRING);          // nejnovější nahoře
 
-// Odkazy v menu musí zahodit „rok" z aktuální URL – keep_params ho jinak přenese a
-// „Živá mapa" i položky rozbalovátka by uvázly na roce, na kterém právě stojíme
-// (rewrite přidává ?rok=<cíl> přes QSA, ale PHP by vzalo to poslední = původní rok).
-$navHref = static function (string $path) use ($asset, $l): string {
-    $p = $_GET; unset($p['rok']); $p['ja'] = $l;
-    return $asset($path) . '?' . http_build_query($p);
+// Odkazy v menu (přehled, živá mapa, navigace, roky) ve stejném jazyce.
+$navHref = static function (string $path) use ($l): string {
+    return ll_url($path, null, $l);
 };
 
 // Kategoriové barvy/priorita/labely z DB (stejná paleta jako živá mapa) – platí
@@ -131,7 +121,7 @@ $navHref = static function (string $path) use ($asset, $l): string {
 $catColors = line_category_colors();
 $catPrio   = line_category_priority();
 $tileColors = $tilePriority = $tileCats = $tileStates = [];
-$lineKods = fetch_line_kods_db($dbServer ?? null, $dbUzivatel ?? null, $dbHeslo ?? null, $dbDb ?? null);
+$lineKods = fetch_line_kods();
 $applyCat = static function (string $short, string $kod) use (&$tileColors, &$tilePriority, &$tileCats, $catColors, $catPrio, $lang) {
     if (isset($catColors[$kod])) $tileColors[$short] = $catColors[$kod];
     if (isset($catPrio[$kod]))   $tilePriority[$short] = $catPrio[$kod];
@@ -155,7 +145,7 @@ if ($isSnapshot && !empty($snapMeta['cat_override']) && is_array($snapMeta['cat_
 // Linky mimo provoz (seznamy zastávek z DB) + jejich aliasy – jen živá mapa.
 $legacyStops = $lineAliases = [];
 if (!$isSnapshot) {
-    $legacyStops = fetch_legacy_stop_lists_db($dbServer ?? null, $dbUzivatel ?? null, $dbHeslo ?? null, $dbDb ?? null);
+    $legacyStops = fetch_legacy_stop_lists();
     $lineAliases = line_map_aliases();
 }
 
@@ -284,6 +274,7 @@ $legend = array_values(array_filter($legend, static function ($it) use (&$seenLe
     "inLanguage" => $l === 'en' ? 'en' : 'cs',
   ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 
+  <?php require __DIR__ . '/scripts/presmerovani.php'; ?>
   <link rel="stylesheet" href="<?= $esc($asset('css/css.css')) . av('css/css.css') ?>" type="text/css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <!-- Leaflet (mapová knihovna, BSD) + dlaždice OSM (atribuce v mapě) -->
@@ -326,7 +317,7 @@ $legend = array_values(array_filter($legend, static function ($it) use (&$seenLe
               $hreflangMap = ['cz' => 'cs', 'en' => 'en'];
               foreach ($jazyky as $code => $label) {
                   if ($code === $l) continue;
-                  $href = keep_params(['ja' => $code]);
+                  $href = ll_url($__page, null, $code);
                   $hreflang = $hreflangMap[$code] ?? $code;
                   echo '<li><a href="' . $esc($href) . '" hreflang="' . $esc($hreflang) . '">' . strtoupper($esc($code)) . '</a></li>';
               }
@@ -348,7 +339,7 @@ $legend = array_values(array_filter($legend, static function ($it) use (&$seenLe
   <?php if ($isSnapshot): ?>
   <div class="ms-snapbadge">
     <?= $esc(sprintf($lang['mapa_snap_badge'] ?? 'Historická síť %s', $snapLabel)) ?>
-    · <a href="<?= $esc($asset('mapa') . ($l !== 'cz' ? '?ja=' . rawurlencode($l) : '')) ?>"><?= $esc($lang['mapa_snap_live'] ?? 'živá mapa') ?></a>
+    · <a href="<?= $esc(ll_url('mapa', null, $l)) ?>"><?= $esc($lang['mapa_snap_live'] ?? 'živá mapa') ?></a>
   </div>
   <?php endif; ?>
   <aside id="mapa-sidebar" aria-label="<?= $esc($lang['mapa_linky'] ?? 'Linky') ?>">

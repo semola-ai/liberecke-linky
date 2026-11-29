@@ -1,0 +1,50 @@
+[
+  {
+    "kod": "historicke",
+    "nazev_cs": "Historické linky",
+    "nazev_en": "Historical routes",
+    "razeni": 10
+  },
+  {
+    "kod": "tramvaje",
+    "nazev_cs": "Tramvaje",
+    "nazev_en": "Trams",
+    "razeni": 20
+  },
+  {
+    "kod": "autobusy",
+    "nazev_cs": "Autobusy",
+    "nazev_en": "Buses",
+    "razeni": 30
+  },
+  {
+    "kod": "pracovni",
+    "nazev_cs": "Pracovní linky",
+    "nazev_en": "Work routes",
+    "razeni": 40
+  },
+  {
+    "kod": "skolni",
+    "nazev_cs": "Školní linky",
+    "nazev_en": "School routes",
+    "razeni": 50
+  },
+  {
+    "kod": "nocni",
+    "nazev_cs": "Noční linky",
+    "nazev_en": "Night routes",
+    "razeni": 60
+  },
+  {
+    "kod": "nakupni",
+    "nazev_cs": "Komerční linky",
+    "nazev_en": "Commercial routes",
+    "razeni": 70
+  },
+  {
+    "kod": "mimoprovoz",
+    "nazev_cs": "Mimo provoz",
+    "nazev_en": "Out of service",
+    "razeni": 80
+  }
+]

@@ -19,37 +19,13 @@ if (!preg_match('/^[\p{L}\p{N}\x{267F}]{1,6}$/u', $linkaRaw)) {
 }
 $linka = ctype_alpha($linkaRaw) ? strtoupper($linkaRaw) : $linkaRaw;
 
-// 2) DB
-$conn = mysqli_connect($dbServer, $dbUzivatel, $dbHeslo, $dbDb);
-if (!$conn) {
-    echo '<p>' . htmlspecialchars($lang['err_db'], ENT_QUOTES, 'UTF-8') . '</p>';
-    return;
-}
-mysqli_set_charset($conn, "utf8");
-
-// 3) Prepared statement
-$col  = ($l === 'en') ? "COALESCE(NULLIF(historie_en, ''), historie)" : "historie";
-$sql  = "SELECT $col AS historie FROM texty WHERE linka = ?";
-$stmt = mysqli_prepare($conn, $sql);
-if (!$stmt) {
-    mysqli_close($conn);
-    echo '<p>' . htmlspecialchars($lang['err_db_prepare'], ENT_QUOTES, 'UTF-8') . '</p>';
-    return;
-}
-mysqli_stmt_bind_param($stmt, "s", $linka);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-
-if (!$result || mysqli_num_rows($result) === 0) {
+// 2) Obsah ze souboru obsah/linky/<linka>.md (dřív tabulka texty v MySQL)
+$row = obsah_linka($linka);
+if ($row === null) {
     echo "<p>" . ($lang['zalozkanedostupna']) . "</p>";
-    mysqli_stmt_close($stmt);
-    mysqli_close($conn);
     return;
 }
-
-$row = mysqli_fetch_assoc($result);
-mysqli_stmt_close($stmt);
-mysqli_close($conn);
+$row = ['historie' => obsah_text($row, 'historie', $l)];
 
 // 4) Výstup
 $historieHtml = $row['historie'] ?? '';
@@ -57,6 +33,6 @@ $historieHtml = $row['historie'] ?? '';
 if ($historieHtml === '' || trim(strip_tags($historieHtml)) === '') {
     echo "<p>" . ($lang['historiecekana']) . "</p>";
 } else {
-    // obsah z DB je HTML – necháváme bez escapingu (předpokládáme důvěryhodný obsah)
+    // obsah je HTML – necháváme bez escapingu (předpokládáme důvěryhodný obsah)
     echo "<div style='text-align:left'>{$historieHtml}</div>";
 }

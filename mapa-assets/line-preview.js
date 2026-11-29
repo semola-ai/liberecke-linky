@@ -240,7 +240,7 @@
       return "<ul class='ls-list'>" + items.map(function (raw) {
         var target = resolveTarget(raw);
         if (target) {
-          var href = BASE + "/mapa?zastavka=" + encodeURIComponent(target) + (JA ? "&ja=" + encodeURIComponent(JA) : "");
+          var href = BASE + (JA === "en" ? "/en" : "") + "/mapa/?zastavka=" + encodeURIComponent(target);
           // data-sn = dnešní (GTFS) název → spáruje hover v náhledu i u přejmenovaných/variantních názvů
           return "<li data-sn=\"" + esc(norm(target)) + "\"><a class='ls-stop' href=\"" + esc(href) + "\">" + esc(raw) + "</a></li>";
         }

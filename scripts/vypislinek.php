@@ -9,7 +9,7 @@ require_once __DIR__ . "/fce.php";
 /** Vykreslí jednu dlaždici linky. Barva se předává jako hex (sdílená s mapou,
  * viz line_display), ne přes CSS třídu – ať přehled a mapa vždy odpovídají. */
 function renderTile(string $label, string $color, string $l): string {
-    $href = url_with_params(['linka' => $label, 'ja' => $l]) . '#prehled';
+    $href = ll_url('', $label, $l) . '#prehled';
     $href = htmlspecialchars($href, ENT_QUOTES, 'UTF-8');
     // Zobrazený text: „♿BUS" přetéká dlaždici → jen piktogram (odkaz drží plný název).
     $display = $label === '♿BUS' ? '♿' : $label;
@@ -53,34 +53,12 @@ function sortMimoProvozLinks(array $rows): array {
     return [$letters, $numbers];
 }
 
-if (!isset($dbServer, $dbUzivatel, $dbHeslo, $dbDb)) {
-    echo '<p>' . htmlspecialchars($lang['err_db'], ENT_QUOTES, 'UTF-8') . '</p>';
-    return;
-}
-
-$conn = mysqli_connect($dbServer, $dbUzivatel, $dbHeslo, $dbDb);
-if (!$conn) {
-    echo '<p>' . htmlspecialchars($lang['err_db'], ENT_QUOTES, 'UTF-8') . '</p>';
-    return;
-}
-mysqli_set_charset($conn, 'utf8');
-
-$sqlAll = "SELECT t.linka, tl.kod AS class
-    FROM texty t
-    INNER JOIN typy_linek tl ON tl.id = t.typ_linky_id";
-
-$resAll = mysqli_query($conn, $sqlAll);
-if (!$resAll) {
-    mysqli_close($conn);
-    echo '<p>' . htmlspecialchars($lang['err_db_prepare'], ENT_QUOTES, 'UTF-8') . '</p>';
-    return;
-}
+// Všechny linky a jejich kategorie (typ) ze souborů obsah/linky/*.md.
 $allRows = [];
-while ($row = mysqli_fetch_assoc($resAll)) {
-    $allRows[] = $row;
+foreach (obsah_linky() as $__linka => $__row) {
+    if ($__row['kod'] === '') continue;   // dřív INNER JOIN na typy_linek: bez typu se nevypisuje
+    $allRows[] = ['linka' => (string)$__linka, 'class' => $__row['kod']];
 }
-mysqli_free_result($resAll);
-mysqli_close($conn);
 
 // Stav i barva linky z JEDNÉ sdílené funkce (line_display) – ať přehled a mapa vždy
 // odpovídají. Provozní = v routes.json; akt. mimo provoz = teď ve feedu není, ale je to

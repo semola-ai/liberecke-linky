@@ -1,0 +1,19 @@
+// Liberecké linky na Cloudflare: Worker jen se statickými soubory (bez vlastního kódu), takže
+// se požadavky nepočítají do denního limitu Workerů. Stránky sestaví tools/build_static.py do dist/.
+// Nasazuje GitHub Action (deploy-cloudflare.yml a update-data.yml), secret CLOUDFLARE_API_TOKEN.
+{
+  "$schema": "https://unpkg.com/wrangler@4.151.2/config-schema.json",
+  "name": "tomaskrupicka-linky",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // /liberecke-linky/jr/* (naskenované jízdní řády) a /liberecke-linky/gtfs-proxy.php zatím
+  // obsluhuje Worker blogu (tomaskrupicka-web) z původního hostingu: má na ně konkrétnější routy.
+  "routes": [
+    { "pattern": "tomaskrupicka.cz/liberecke-linky*", "zone_name": "tomaskrupicka.cz" }
+  ],
+  "workers_dev": true
+}
