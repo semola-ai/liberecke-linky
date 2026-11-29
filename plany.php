@@ -143,10 +143,6 @@ $__roky = [];   // první karta daného roku dostane kotvu #r<rok> (odkazy z his
   <?php endforeach; ?>
 </main>
 
-<div class="roztahovak-modry paticka-wrap">
-  <div class="paticka container">
-    <p><?= $lang['paticka'] ?></p>
-  </div>
-</div>
+<?php require __DIR__ . '/scripts/paticka.php'; ?>
 </body>
 </html>

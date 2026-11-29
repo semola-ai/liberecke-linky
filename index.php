@@ -217,11 +217,7 @@ if ($selLinka !== null) {
 // PATIČKA
 // ────────────────────────────────────────────────────────────────────────
 ?>
-<div class="roztahovak-modry paticka-wrap">
-  <div class="paticka container">
-    <p><?= $lang['paticka'] ?></p>
-  </div>
-</div>
+<?php require __DIR__ . '/scripts/paticka.php'; ?>
 
 <!-- ─────────────────────────────────────────────────────────────────── -->
 <!-- JS: Přepínání tabs + udržení hashe na dlaždicích -->

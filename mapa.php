@@ -395,11 +395,7 @@ $legend = array_values(array_filter($legend, static function ($it) use (&$seenLe
 <?php endif; ?>
 
 <?php // ── PATIČKA ───────────────────────────────────────────────────────── ?>
-<div class="roztahovak-modry paticka-wrap">
-  <div class="paticka container">
-    <p><?= $lang['paticka'] ?></p>
-  </div>
-</div>
+<?php require __DIR__ . '/scripts/paticka.php'; ?>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

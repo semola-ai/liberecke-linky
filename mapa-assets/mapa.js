@@ -371,8 +371,10 @@
     var rot = (bearing == null) ? "" : ' style="transform:rotate(' + bearing.toFixed(0) + 'deg)"';
     var arrow = (bearing == null) ? ""    // konečná → bez šipky; jinak šipka k další zastávce
       : '<path d="M18 0 L26 11 L10 11 Z" fill="' + color + '"/>';
-    // číslo linky uvnitř kolečka; „♿BUS" jen jako piktogram, delší čísla menším písmem
-    var label = String(line || "").replace("BUS", "") || "";
+    // číslo linky uvnitř kolečka; „♿BUS" jen jako piktogram, poptávková doprava (v GTFS má jako číslo
+    // celý název „Poptávková doprava oblast …") jako „P", delší čísla menším písmem; plný název je v bublině
+    var label = String(line || "").replace("BUS", "");
+    if (label.length > 4) label = /popt[aá]v/i.test(label) ? "P" : label.slice(0, 3);
     var cls = label.length >= 3 ? " ms-veh-n3" : "";
     return '<div class="ms-veh-w"><div class="ms-veh-i"' + rot + '><svg viewBox="0 0 36 36" width="36" height="36">' +
            arrow + '<circle cx="18" cy="18" r="10.5" fill="' + color + '" stroke="#fff" stroke-width="2"/>' +
