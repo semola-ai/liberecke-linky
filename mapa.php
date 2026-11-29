@@ -7,7 +7,7 @@ require_once __DIR__ . "/scripts/variableCheck.php"; // nastaví $l, $lang, $jaz
 require_once __DIR__ . "/scripts/fce.php";
 
 $__appBase  = isset($appBasePath) ? rtrim((string)$appBasePath, '/') : '';
-$faviconHref = $__appBase === '' ? '/favicon.png' : $__appBase . '/favicon.png';
+$faviconHref = '/favicon.png';   // ikona blogu tomaskrupicka.cz, jehož jsou liberecké linky součástí
 $asset = static function (string $p) use ($__appBase): string {
     return ($__appBase === '' ? '' : $__appBase) . '/' . ltrim($p, '/');
 };
