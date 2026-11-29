@@ -88,6 +88,7 @@ $lang['mapa_akt_mimo']         = 'currently out of service';
 $lang['mapa_zanikla']          = 'former stop';
 $lang['mapa_smer']             = 'To %s';
 $lang['mapa_vozidla']          = 'Vehicles';
+$lang['mapa_poptavka']         = 'runs on request only';
 $lang['mapa_barevne_linky']    = 'Coloured lines';
 $lang['mapa_odjezdy']          = 'Departures';
 $lang['mapa_odjezdy_zadne']    = 'Nothing departs here right now.';

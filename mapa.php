@@ -57,6 +57,7 @@ $jsLang = [
     'formerStop'  => $lang['mapa_zanikla']         ?? 'zaniklá zastávka',
     'dirLabel'    => $lang['mapa_smer']            ?? 'Směr %s',
     'vehicles'    => $lang['mapa_vozidla']         ?? 'Vozidla',
+    'vehDemand'   => $lang['mapa_poptavka']        ?? 'jede jen na objednání',
     'colorLines'  => $lang['mapa_barevne_linky']   ?? 'Barevné linky',
     'grpOper'     => $lang['provoznilinky']        ?? 'Provozované linky',
     'grpAkt'      => $lang['linky_akt_mimo']       ?? 'Aktuálně mimo provoz',

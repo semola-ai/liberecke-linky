@@ -360,12 +360,17 @@
     var m = L.marker(fanLatLng(s, n, i), { icon: icon, keyboard: false, riseOnHover: true });
     // badge „linka → CÍL" jako reálný ukazatel; pod ním aktuální (poslední) zastávka
     m.bindTooltip("<span class='ms-veh-dest' style='background:" + color + "'>" + esc(tr.r) + " &rarr; " +
-                  esc(tr.h) + "</span><br><span class='ms-veh-stop'>" + esc(s.name) + "</span>", { direction: "top" });
+                  esc(tr.h) + "</span><br><span class='ms-veh-stop'>" + esc(s.name) + "</span>" +
+                  (isDemand(tr.r) ? "<br><span class='ms-veh-stop'>(" + esc(T.vehDemand || "jede jen na objednání") + ")</span>" : ""),
+                  { direction: "top" });
     m.on("mouseover", function () { hoverTrip = tr; showTripView(tr); });
     m.on("mouseout", function () { hoverTrip = null; if (focusedTrip) showTripView(focusedTrip); else hideTripView(); });
     m.on("click", function () { focusTrip(tr); });
     m.addTo(vehLayer);
   }
+
+  // poptávková doprava: jede jen na objednání → kolečko s přerušovaným obrysem
+  function isDemand(line) { return /popt[aá]v/i.test(String(line || "")); }
 
   function vehicleSvg(color, bearing, line) {
     var rot = (bearing == null) ? "" : ' style="transform:rotate(' + bearing.toFixed(0) + 'deg)"';
@@ -377,7 +382,8 @@
     if (label.length > 4) label = /popt[aá]v/i.test(label) ? "P" : label.slice(0, 3);
     var cls = label.length >= 3 ? " ms-veh-n3" : "";
     return '<div class="ms-veh-w"><div class="ms-veh-i"' + rot + '><svg viewBox="0 0 36 36" width="36" height="36">' +
-           arrow + '<circle cx="18" cy="18" r="10.5" fill="' + color + '" stroke="#fff" stroke-width="2"/>' +
+           arrow + '<circle cx="18" cy="18" r="10.5" fill="' + color + '" stroke="#fff" stroke-width="2"' +
+           (isDemand(line) ? ' stroke-dasharray="3.2 2.4"' : "") + '/>' +
            '</svg></div><span class="ms-veh-n' + cls + '">' + esc(label) + "</span></div>";
   }
 

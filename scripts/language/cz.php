@@ -88,6 +88,7 @@ $lang['mapa_akt_mimo']         = 'aktuálně mimo provoz';
 $lang['mapa_zanikla']          = 'zaniklá zastávka';
 $lang['mapa_smer']             = 'Směr %s';
 $lang['mapa_vozidla']          = 'Vozidla';
+$lang['mapa_poptavka']         = 'jede jen na objednání';
 $lang['mapa_barevne_linky']    = 'Barevné linky';
 $lang['mapa_odjezdy']          = 'Odjezdy';
 $lang['mapa_odjezdy_zadne']    = 'Odsud teď nic nejede.';
