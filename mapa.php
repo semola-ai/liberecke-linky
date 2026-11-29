@@ -283,7 +283,7 @@ $legend = array_values(array_filter($legend, static function ($it) use (&$seenLe
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="<?= $esc($asset('mapa-assets/mapa.css')) . av('mapa-assets/mapa.css') ?>" type="text/css">
 </head>
-<body class="mapa-body">
+<body class="mapa-body<?= $isSnapshot ? ' mapa-snap' : ' mapa-live' ?>">
 
 <?php // ── HLAVIČKA + MENU (Linky / Mapa / jazyk) ───────────────────────── ?>
 <div class="roztahovak-modry">
