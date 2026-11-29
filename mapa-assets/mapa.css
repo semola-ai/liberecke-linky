@@ -353,3 +353,7 @@
 
 /* druhý prolink (Trasa do navigace) pod detailem linky */
 .ms-detaillink + .ms-detaillink { display: block; margin-top: -6px; }
+
+/* Živá mapa: tlumený šedý podklad, ať vyniknou vozidla a linky (varianta B, Tomáš 2026-11-29).
+   Historické mapy (body.mapa-snap) zatím s barevným podkladem. */
+.mapa-live .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(.8); opacity: .75; }
