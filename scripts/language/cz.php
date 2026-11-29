@@ -206,3 +206,15 @@ $lang['nav_navod_html'] = <<<'HTML'
 </details>
 HTML;
 $lang['nav_mapy_btn'] = 'Navigovat v Mapy.com';
+
+// stránka Plány sítě (plany.php, seznam v obsah/plany.json)
+$lang['plany_nav']        = 'Plány sítě';
+$lang['plany_titulek']    = 'Plány sítě a dobové přehledy linek MHD Liberec | Liberecké linky';
+$lang['plany_popis']      = 'Historické plány sítě MHD Liberec a Jablonec n. N. od roku 1906, dobové přehledy linek a plány tramvajových tratí ke stažení.';
+$lang['plany_nadpis']     = 'Plány sítě a dobové přehledy';
+$lang['plany_intro']      = 'Historické plány sítě, seznamy linek a plány tramvajových tratí. Klepnutím otevřete plný sken.';
+$lang['plany_skok']       = 'Období';
+$lang['plany_pred1970']   = 'Před rokem 1970';
+$lang['plany_desetileti'] = '%s–%s';
+$lang['plany_bez_data']   = 'Bez data';
+$lang['plany_odkaz_mapa'] = 'dobové plány';

@@ -120,6 +120,7 @@ usort($sortedLines, static function ($a, $b) {
         <a href="<?= $esc($href('')) ?>"><?= $esc($lang['prehled_nav'] ?? $lang['prehled']) ?></a>
         <a href="<?= $esc($href('mapa')) ?>"><?= $esc($t('mapa_nav', 'Živá mapa')) ?></a>
         <a class="current" href="<?= $esc($href('navigace')) ?>"><?= $esc($t('nav_nav', 'Navigace')) ?></a>
+        <a href="<?= $esc($href('plany')) ?>"><?= $esc($t('plany_nav', 'Plány sítě')) ?></a>
       </span>
     </div>
     <div id="menu">

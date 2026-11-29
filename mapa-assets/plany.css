@@ -1,0 +1,17 @@
+/* Stránka Plány sítě (plany.php) – doplněk k navigace.css */
+.plany-skok { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; }
+.plany-skok a { white-space: nowrap; }
+.plany-main h3 { margin-top: 28px; scroll-margin-top: 12px; }
+.plany-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.plany-grid li { scroll-margin-top: 12px; }
+.plany-grid a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit;
+  background: #fff; border: 1px solid #dde3e8; border-radius: 6px; overflow: hidden; }
+.plany-grid a:hover, .plany-grid a:focus-visible { border-color: #007db3; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.plany-grid li:target a { border-color: #cc2900; box-shadow: 0 0 0 2px #cc2900; }
+.plany-nahled { display: flex; align-items: center; justify-content: center; height: 150px; overflow: hidden; background: #f2f4f6; }
+.plany-nahled img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.plany-bez { font-weight: bold; color: #6b7785; letter-spacing: .05em; }
+.plany-nazev { padding: 8px 10px 2px; font-weight: 600; line-height: 1.3; }
+.plany-meta { padding: 0 10px 10px; color: #6b7785; font-size: .9em; }
+@media (max-width: 480px) { .plany-grid { gap: 10px; } .plany-nazev { font-size: .95em; } }
