@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/obsah.php';
 
 /**
  * Seznam zastávek provozní (GTFS) linky jako HTML <ul class="ls-list"> s odkazy
@@ -29,7 +30,7 @@ function gtfs_stop_list_html(string $linka, string $appBase, string $ja, string 
         foreach ($ids as $sid) {
             $name = $stopsRef[(string)$sid] ?? null;
             if ($name === null) continue;
-            $href = $base . '/mapa?zastavka=' . rawurlencode($name) . '&ja=' . rawurlencode($ja);
+            $href = ll_url('mapa', null, $ja, ['zastavka' => $name]);
             $items .= "<li><a class='ls-stop' href='" . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . "'>"
                     . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . "</a></li>";
         }
@@ -60,16 +61,24 @@ function av(string $rel): string {
     return $mt ? '?v=' . $mt : '';
 }
 
-/** Vrátí URL aktuální stránky s přepsanými query parametry (ostatní zachová). */
-function url_with_params(array $override): string {
-    $uri   = $_SERVER['REQUEST_URI'] ?? '/';
-    $parts = parse_url($uri);
-    $path  = $parts['path'] ?? '/';
-    parse_str($parts['query'] ?? '', $q);
-    $q = array_merge($q, $override);
-    foreach ($q as $k => $v) { if ($v === null || $v === '') unset($q[$k]); }
-    $query = http_build_query($q, '', '&', PHP_QUERY_RFC3986);
-    return $path . ($query ? ('?' . $query) : '');
+/**
+ * Čistá URL stránky aplikace (statický web, žádné ?ja= ani ?linka= v cestě).
+ *   ll_url('', '11', 'en')                → /liberecke-linky/en/linka/11/
+ *   ll_url('mapa', null, 'cz', ['linka' => 11]) → /liberecke-linky/mapa/?linka=11 (parametr čte mapa.js)
+ * $page: '' = přehled, 'mapa', 'mapa/2022', 'navigace', 'navigace/<slug>'.
+ * Staré adresy s parametry přesměruje scripts/presmerovani.php.
+ */
+function ll_url(string $page = '', ?string $linka = null, string $ja = 'cz', array $query = []): string {
+    global $appBasePath;
+    $base = rtrim((string)($appBasePath ?? ''), '/');
+    $path = $base . ($ja === 'en' ? '/en' : '') . '/';
+    if ($linka !== null && $linka !== '') {
+        $path .= 'linka/' . rawurlencode(obsah_slug($linka)) . '/';
+    } elseif ($page !== '') {
+        $path .= trim($page, '/') . '/';
+    }
+    $query = array_filter($query, static fn($v) => $v !== null && $v !== '');
+    return $path . ($query ? '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986) : '');
 }
 
 /**
@@ -213,103 +222,43 @@ function line_display_map(string $dataDir, array $lineKods): array {
     return $out;
 }
 
-/**
- * Mapování linka (short_name) -> kód kategorie z DB. Stejný dotaz, jaký
- * obarvuje dlaždice (vypislinek.php), jen vytažený do sdílené funkce.
- * Z kódu se pak odvodí barva (line_category_colors) i pořadí (line_category_priority).
- * Při nedostupné DB vrací [].
- */
-function fetch_line_kods($conn): array {
+/** Mapování linka -> kód kategorie (typ v obsah/linky/*.md). Z kódu se odvodí barva i pořadí. */
+function fetch_line_kods(): array {
     $out = [];
-    $res = mysqli_query(
-        $conn,
-        "SELECT t.linka, tl.kod FROM texty t INNER JOIN typy_linek tl ON tl.id = t.typ_linky_id"
-    );
-    if ($res) {
-        while ($row = mysqli_fetch_assoc($res)) {
-            $out[(string)$row['linka']] = (string)($row['kod'] ?? '');
-        }
-        mysqli_free_result($res);
+    foreach (obsah_linky() as $linka => $row) {
+        if ($row['kod'] !== '') $out[(string)$linka] = $row['kod'];
     }
     return $out;
 }
 
-/** Otevře spojení dle DB configu a vrátí linka->kód kategorie ([] při chybě). */
-function fetch_line_kods_db($server, $user, $pass, $db): array {
-    if ($server === null || $user === null || $db === null) return [];
-    $conn = @mysqli_connect($server, $user, $pass, $db);
-    if (!$conn) return [];
-    mysqli_set_charset($conn, 'utf8');
-    $kods = fetch_line_kods($conn);
-    mysqli_close($conn);
-    return $kods;
-}
-
 /**
- * Je daná linka kompletně přeložená do EN? (všechny _en sloupce vyplněné).
+ * Je daná linka kompletně přeložená do EN? (vyplněné funkce, historie, pohled řidiče a místopis _en).
  * Slouží k rozhodnutí o noindex a hreflang u anglických stránek.
- * Graceful: při chybě/chybějících sloupcích (ještě neproběhla migrace) vrací false.
  */
-function line_has_en_db($server, $user, $pass, $db, string $linka): bool {
-    if ($server === null || $user === null || $db === null) return false;
-    $conn = @mysqli_connect($server, $user, $pass, $db);
-    if (!$conn) return false;
-    mysqli_set_charset($conn, 'utf8');
-    $ok = false;
-    $sql = "SELECT 1 FROM texty WHERE linka = ?
-              AND TRIM(COALESCE(funkce_en, ''))       <> ''
-              AND TRIM(COALESCE(historie_en, ''))     <> ''
-              AND TRIM(COALESCE(pohledridice_en, '')) <> ''
-              AND TRIM(COALESCE(mistopis_en, ''))     <> '' LIMIT 1";
-    if ($stmt = @mysqli_prepare($conn, $sql)) {
-        mysqli_stmt_bind_param($stmt, "s", $linka);
-        if (@mysqli_stmt_execute($stmt)) {
-            mysqli_stmt_store_result($stmt);
-            $ok = mysqli_stmt_num_rows($stmt) > 0;
-        }
-        mysqli_stmt_close($stmt);
+function line_has_en(string $linka): bool {
+    $row = obsah_linka($linka);
+    if ($row === null) return false;
+    foreach (['funkce_en', 'historie_en', 'pohledridice_en', 'mistopis_en'] as $p) {
+        if (trim($row[$p]) === '') return false;
     }
-    mysqli_close($conn);
-    return $ok;
+    return true;
 }
 
 /**
- * Seznam zastávek linek z DB (sloupec `zastavky`, HTML <li>). Vrací linka -> [názvy zastávek].
- * Bereme všechny linky – mapa z toho čte jen zastávky linek mimo provoz (LEGACY_STOPS[short]);
- * u živých se seznam bere z GTFS, takže přebytečné řádky nevadí. (Dřív se filtrovalo na
- * kategorii `mimoprovoz`/`historicke`, ta ale v DB zanikla – linky mimo provoz mají teď
- * reálné typy.)
+ * Seznam zastávek linek (pole `zastavky`, HTML <li>). Vrací linka -> [názvy zastávek].
+ * Mapa z toho čte jen zastávky linek mimo provoz; u živých se seznam bere z GTFS.
  */
-function fetch_legacy_stop_lists_db($server, $user, $pass, $db): array {
-    if ($server === null || $user === null || $db === null) return [];
-    $conn = @mysqli_connect($server, $user, $pass, $db);
-    if (!$conn) return [];
-    mysqli_set_charset($conn, 'utf8');
+function fetch_legacy_stop_lists(): array {
     $out = [];
-    $res = mysqli_query($conn, "SELECT t.linka, t.zastavky FROM texty t");
-    if ($res) {
-        while ($row = mysqli_fetch_assoc($res)) {
-            $names = [];
-            if (preg_match_all('/<li[^>]*>(.*?)<\/li>/is', (string)($row['zastavky'] ?? ''), $mm)) {
-                foreach ($mm[1] as $raw) {
-                    $name = trim(html_entity_decode(strip_tags($raw), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-                    if ($name !== '') $names[] = $name;
-                }
+    foreach (obsah_linky() as $linka => $row) {
+        $names = [];
+        if (preg_match_all('/<li[^>]*>(.*?)<\/li>/is', $row['zastavky'], $mm)) {
+            foreach ($mm[1] as $raw) {
+                $name = trim(html_entity_decode(strip_tags($raw), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                if ($name !== '') $names[] = $name;
             }
-            if ($names) $out[(string)$row['linka']] = $names;
         }
-        mysqli_free_result($res);
-    }
-    mysqli_close($conn);
-    return $out;
-}
-
-/** linka->barva dlaždice (kategorie z DB → hex). [] při nedostupné DB. */
-function fetch_line_tile_colors_db($server, $user, $pass, $db): array {
-    $colors = line_category_colors();
-    $out = [];
-    foreach (fetch_line_kods_db($server, $user, $pass, $db) as $short => $kod) {
-        if (isset($colors[$kod])) $out[$short] = $colors[$kod];
+        if ($names) $out[(string)$linka] = $names;
     }
     return $out;
 }

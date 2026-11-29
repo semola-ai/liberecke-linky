@@ -1,6 +1,8 @@
 # Liberecké linky
 
-Přehled **autobusových linek v Liberci a okolí**: dlaždice s linkami, záložky s přehledem jízdního řádu, historií, pohledem řidiče, místopisem a fotogalerií. Data jsou v **MySQL**; rozhraní je vícejazyčné (čeština / angličtina).
+Přehled **autobusových linek v Liberci a okolí**: dlaždice s linkami, záložky s přehledem jízdního řádu, historií, pohledem řidiče, místopisem a fotogalerií. Rozhraní je vícejazyčné (čeština / angličtina).
+
+> **Od 2026-11-29 je web statický** (Cloudflare, bez databáze). Texty linek se upravují v souborech `obsah/linky/<linka>.md` (stačí editor na GitHubu, po uložení do `main` se web sám sestaví a nasadí). Sestavení lokálně: `python tools/build_static.py`. Podrobnosti v `CLAUDE.md`, část „Statický web“. Pasáže níže o MySQL a FTP jsou historické.
 
 **Živá verze:** [tomaskrupicka.cz/liberecke-linky/](https://tomaskrupicka.cz/liberecke-linky/)
 

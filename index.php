@@ -9,12 +9,6 @@ require_once __DIR__ . "/scripts/fce.php";
 $__appBase = isset($appBasePath) ? rtrim((string)$appBasePath, '/') : '';
 $faviconHref = $__appBase === '' ? '/favicon.png' : $__appBase . '/favicon.png';
 
-// malý helper na udržení parametrů v URL
-function keep_params(array $extra = []): string {
-    $params = $_GET;
-    foreach ($extra as $k => $v) $params[$k] = $v;
-    return '?' . http_build_query($params);
-}
 
 // Vybraná linka z URL (stejná validace jako v tabech) – pro canonical i <title>.
 $selLinka = null;
@@ -27,23 +21,13 @@ if ($__rawLinka !== '' && preg_match('/^[\p{L}\p{N}\x{267F}]{1,6}$/u', $__rawLin
 // a na CZ stránce nenabízíme EN hreflang (jinak by Google dostal CZ obsah jako EN).
 $enReady = true;
 if ($selLinka !== null) {
-    $enReady = line_has_en_db($dbServer ?? null, $dbUzivatel ?? null, $dbHeslo ?? null, $dbDb ?? null, $selLinka);
+    $enReady = line_has_en($selLinka);
 }
 
 $__host = $_SERVER['HTTP_HOST'] ?? 'tomaskrupicka.cz';
-$__req  = $_SERVER['REQUEST_URI'] ?? '';
-if ($__req !== '') {
-    $__path = preg_replace('/\?.*/', '', $__req);
-} else {
-    $__b = isset($appBasePath) ? rtrim((string)$appBasePath, '/') : '';
-    $__path = $__b === '' ? '/' : $__b . '/';
-}
-// Sestaví absolutní URL pro daný jazyk (cz = výchozí, bez ?ja). Pro canonical i hreflang.
-$__seoUrl = static function (string $langCode) use ($__host, $__path, $selLinka): string {
-    $q = [];
-    if ($selLinka !== null) $q['linka'] = $selLinka;
-    if ($langCode !== 'cz')  $q['ja']    = $langCode;
-    return 'https://' . $__host . $__path . ($q ? '?' . http_build_query($q) : '');
+// Absolutní URL pro daný jazyk (cz = výchozí, en pod /en/). Pro canonical i hreflang.
+$__seoUrl = static function (string $langCode) use ($__host, $selLinka): string {
+    return 'https://' . $__host . ll_url('', $selLinka, $langCode);
 };
 // Canonical per linka i jazyk: každá kombinace má vlastní URL, ne duplicitu homepage.
 $canonical = $__seoUrl($l);
@@ -113,7 +97,8 @@ if ($selLinka !== null) {
   <!-- Schema.org -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"<?= $esc($pageTitle) ?>","description":"<?= $esc($pageDesc) ?>","url":"<?= $esc($canonical) ?>","inLanguage":"<?= $l === 'en' ? 'en' : 'cs' ?>"}</script>
   <!-- CSS + ikony -->
-  <link rel="stylesheet" href="css/css.css<?= av('css/css.css') ?>" type="text/css">
+  <?php require __DIR__ . '/scripts/presmerovani.php'; ?>
+  <link rel="stylesheet" href="<?= $__appBase ?>/css/css.css<?= av('css/css.css') ?>" type="text/css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
   <!-- jQuery z CDN (před tvůj bundle) -->
@@ -122,7 +107,7 @@ if ($selLinka !== null) {
       crossorigin="anonymous"></script>
 
   <!-- tvůj bundle (může zůstat, pokud ho potřebuješ) -->
-  <script src="scripts/js/jquery.tools.ui.timer.colorbox.tmep.highcharts.js"></script>
+  <script src="<?= $__appBase ?>/scripts/js/jquery.tools.ui.timer.colorbox.tmep.highcharts.js"></script>
     
   <style>
     /* drobná kosmetika pro jazykové menu vpravo */
@@ -130,29 +115,6 @@ if ($selLinka !== null) {
     nav ul .lang-switch a { padding: 27px 16px; }
   </style>
 
-  <script>
-   var loadingImage = '<p><img src="./images/loading.gif" alt="Loading…"></p>';
-   var TAB_LOAD_ERR = <?= json_encode($lang['err_ajax_tabload'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS) ?>;
-
-   function loadTab(tab) {
-    const el = document.getElementById(tab);
-    if (!el || el.innerHTML.trim() !== '') return; // už načteno
-    el.innerHTML = loadingImage;
-
-    const url = "scripts/tabs/" + tab + ".php<?= keep_params(['ja' => $l]) ?>";
-
-    if (window.jQuery && $.get) {
-      $.get(url, function (data) { el.innerHTML = data; }).fail(function () {
-        el.innerHTML = '<p>' + TAB_LOAD_ERR + '</p>';
-      });
-    } else {
-      fetch(url, {credentials:'same-origin'})
-        .then(r => r.text())
-        .then(html => { el.innerHTML = html; })
-        .catch(() => { el.innerHTML = '<p>' + TAB_LOAD_ERR + '</p>'; });
-    }
-   }
-  </script>
 </head>
 <body>
 
@@ -164,12 +126,12 @@ if ($selLinka !== null) {
 <div class="roztahovak-modry">
   <div class="hlavicka container">
     <div id="nadpis">
-      <h1><a class="nadpis-home" href="<?= htmlspecialchars(url_with_params(['linka' => null, 'ja' => $l]) . '#prehled', ENT_QUOTES, 'UTF-8') ?>"><?= $esc($lang['hlavninadpis']) ?></a></h1>
+      <h1><a class="nadpis-home" href="<?= $esc(ll_url('', null, $l) . '#prehled') ?>"><?= $esc($lang['hlavninadpis']) ?></a></h1>
       <span class="nadpis-sep">|</span>
       <span class="nadpis-switch">
-        <a class="current" href="<?= htmlspecialchars(keep_params(['ja' => $l]), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($lang['prehled_nav'] ?? $lang['prehled'], ENT_QUOTES, 'UTF-8') ?></a>
-        <a href="<?= htmlspecialchars(($__appBase === '' ? '' : $__appBase) . '/mapa' . keep_params(['ja' => $l]), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($lang['mapa_nav'] ?? 'Interaktivní mapa', ENT_QUOTES, 'UTF-8') ?></a>
-        <a href="<?= htmlspecialchars(($__appBase === '' ? '' : $__appBase) . '/navigace' . ($l !== 'cz' ? '?ja=' . rawurlencode($l) : ''), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($lang['nav_nav'] ?? 'Navigace', ENT_QUOTES, 'UTF-8') ?></a>
+        <a class="current" href="<?= $esc(ll_url('', $selLinka, $l)) ?>"><?= htmlspecialchars($lang['prehled_nav'] ?? $lang['prehled'], ENT_QUOTES, 'UTF-8') ?></a>
+        <a href="<?= $esc(ll_url('mapa', null, $l, ['linka' => $selLinka])) ?>"><?= htmlspecialchars($lang['mapa_nav'] ?? 'Interaktivní mapa', ENT_QUOTES, 'UTF-8') ?></a>
+        <a href="<?= $esc(ll_url('navigace', null, $l)) ?>"><?= htmlspecialchars($lang['nav_nav'] ?? 'Navigace', ENT_QUOTES, 'UTF-8') ?></a>
       </span>
     </div>
 
@@ -184,7 +146,7 @@ if ($selLinka !== null) {
               $hreflangMap = ['cz' => 'cs', 'en' => 'en'];
               foreach ($jazyky as $code => $label) {
                   if ($code === $l) continue;
-                  $href = keep_params(['ja' => $code]);
+                  $href = $esc(ll_url('', $selLinka, $code));
                   $hreflang = $hreflangMap[$code] ?? $code;
                   echo "<li><a href=\"{$href}\" hreflang=\"{$hreflang}\">" . strtoupper($code) . "</a></li>";
               }
@@ -216,7 +178,7 @@ if ($selLinka !== null) {
 
 <?php
 // ────────────────────────────────────────────────────────────────────────
-// TABS – MENU + PANELY (vše server-side kvůli SEO; loadTab zůstává jako záloha)
+// TABS – MENU + PANELY (vše vykreslené při sestavení webu)
 // ────────────────────────────────────────────────────────────────────────
 ?>
 <div id="hlavni" class="container">
@@ -297,10 +259,10 @@ if ($selLinka !== null) {
     showTab(id);
   }
 
-  // ── Udrž hash na dlaždicích (odkazy s ?linka=...) podle aktuálního tabu
+  // ── Udrž hash na dlaždicích (odkazy …/linka/<x>/) podle aktuálního tabu
   function updateLinkHashes() {
     const currentHash = window.location.hash || '#prehled';
-    document.querySelectorAll('a[href*="?linka="]').forEach(function (a) {
+    document.querySelectorAll('a[href*="/linka/"]').forEach(function (a) {
       const href = a.getAttribute('href');
       if (!href) return;
       // odstraň starý fragment a nastav aktuální
@@ -334,8 +296,8 @@ foreach (['meta.json', 'routes.json', 'stops.json', 'shapes.json', 'legacy-route
     if ($__pt && $__pt > $__previewV) $__previewV = $__pt;
 }
 ?>
-<script>window.MAPA = { base: <?= json_encode($__appBase, JSON_UNESCAPED_SLASHES) ?>, v: <?= json_encode($__previewV) ?>, ja: <?= json_encode($l, JSON_UNESCAPED_SLASHES) ?>, aliases: <?= json_encode(line_map_aliases(), JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT) ?>, tileColors: <?= json_encode(array_map(static fn($x) => $x['color'], $__ld ??= line_display_map(__DIR__ . '/mapa-assets/data/', fetch_line_kods_db($dbServer ?? null, $dbUzivatel ?? null, $dbHeslo ?? null, $dbDb ?? null))), JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT) ?>, tileStates: <?= json_encode(array_map(static fn($x) => $x['state'], $__ld), JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT) ?>, dir: <?= json_encode($lang['mapa_smer'] ?? 'Směr %s', JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?> };</script>
-<script src="mapa-assets/line-preview.js<?= av('mapa-assets/line-preview.js') ?>" defer></script>
+<script>window.MAPA = { base: <?= json_encode($__appBase, JSON_UNESCAPED_SLASHES) ?>, v: <?= json_encode($__previewV) ?>, ja: <?= json_encode($l, JSON_UNESCAPED_SLASHES) ?>, aliases: <?= json_encode(line_map_aliases(), JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT) ?>, tileColors: <?= json_encode(array_map(static fn($x) => $x['color'], $__ld ??= line_display_map(__DIR__ . '/mapa-assets/data/', fetch_line_kods())), JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT) ?>, tileStates: <?= json_encode(array_map(static fn($x) => $x['state'], $__ld), JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT) ?>, dir: <?= json_encode($lang['mapa_smer'] ?? 'Směr %s', JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?> };</script>
+<script src="<?= $__appBase ?>/mapa-assets/line-preview.js<?= av('mapa-assets/line-preview.js') ?>" defer></script>
 
 </body>
 </html>

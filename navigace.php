@@ -23,9 +23,9 @@ $esc = static function ($s) {
 $t = static function (string $key, string $fallback = '') use ($lang) {
     return $lang[$key] ?? $fallback;
 };
-// odkaz s jazykem (cz = výchozí, bez ?ja)
-$href = static function (string $path) use ($asset, $l): string {
-    return $asset($path) . ($l !== 'cz' ? '?ja=' . rawurlencode($l) : '');
+// odkaz s jazykem (cz = výchozí, en pod /en/)
+$href = static function (string $path) use ($l): string {
+    return ll_url($path, null, $l);
 };
 $isoToCz = static function (string $iso) use ($l): string {
     if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $iso, $m)) return $iso;
@@ -80,8 +80,8 @@ if ($lineKey !== null) {
 $changes = array_slice($changes, 0, $lineKey !== null ? 10 : 25);
 
 $__host = $_SERVER['HTTP_HOST'] ?? 'tomaskrupicka.cz';
-$selfUrl = 'https://' . $__host . $asset('navigace' . ($lineKey !== null ? '/' . ($lines[$lineKey]['slug'] ?? $lineKey) : ''))
-         . ($l !== 'cz' ? '?ja=' . rawurlencode($l) : '');
+$__page = 'navigace' . ($lineKey !== null ? '/' . ($lines[$lineKey]['slug'] ?? $lineKey) : '');
+$selfUrl = 'https://' . $__host . ll_url($__page, null, $l);
 
 $title = $lineKey !== null
     ? sprintf($t('nav_linka', 'Linka %s'), $lineKey) . ' – ' . $t('nav_titulek', 'Trasy linek do navigace (GPX)')
@@ -105,6 +105,7 @@ usort($sortedLines, static function ($a, $b) {
   <?php if ($notFound): ?><meta name="robots" content="noindex"><?php endif; ?>
   <link rel="icon" href="<?= $esc($faviconHref) ?>" type="image/png">
   <link rel="canonical" href="<?= $esc($selfUrl) ?>">
+  <?php require __DIR__ . '/scripts/presmerovani.php'; ?>
   <link rel="stylesheet" href="<?= $esc($asset('css/css.css')) . av('css/css.css') ?>" type="text/css">
   <link rel="stylesheet" href="<?= $esc($asset('mapa-assets/navigace.css')) . av('mapa-assets/navigace.css') ?>" type="text/css">
 </head>
@@ -126,7 +127,7 @@ usort($sortedLines, static function ($a, $b) {
         <ul>
           <li class="lang-switch">
             <?php $__other = $l === 'cz' ? 'en' : 'cz'; ?>
-            <a href="<?= $esc(url_with_params(['ja' => $__other === 'cz' ? null : $__other])) ?>"><?= strtoupper($esc($__other)) ?></a>
+            <a href="<?= $esc(ll_url($__page, null, $__other)) ?>"><?= strtoupper($esc($__other)) ?></a>
           </li>
         </ul>
       </nav>

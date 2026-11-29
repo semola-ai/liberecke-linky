@@ -2,6 +2,15 @@
 
 Orientační poznámky pro práci v tomto repu. Detailní uživatelská dokumentace je v `README.md`.
 
+## Statický web (od 2026-11-29)
+Web běží jako **statické soubory na Cloudflare** (Worker `tomaskrupicka-linky`, jen assety, routa `tomaskrupicka.cz/liberecke-linky*`), bez PHP serveru a bez MySQL.
+- **Obsah linek** je v `obsah/linky/<slug>.md` (dřív tabulky `texty` a `typy_linek`): hlavička `linka`, `typ` (kód z `obsah/typy-linek.json`), `trasa`, pak sekce `## zastavky`, `## funkce`, `## funkce_en`, … s HTML. Prázdná `_en` sekce = použije se čeština. Načítá `scripts/obsah.php`.
+- **Sestavení:** `python tools/build_static.py` → `dist/liberecke-linky/` (PHP šablony se renderují přes php-cli, každá stránka zvlášť; `config.web.php` se zkopíruje do `config.php`, když chybí). Lokální náhled: `cd dist && python -m http.server`.
+- **Adresy:** `/liberecke-linky/linka/<slug>/`, angličtina pod `/liberecke-linky/en/…`, mapa `/mapa/`, `/mapa/<rok>/`, navigace `/navigace/<slug>/`, GPX `/navigace/<id>.gpx`. Odkazy skládá `ll_url()` ve `scripts/fce.php` (JS: `ROOT` v `mapa.js`). Staré adresy s `?linka=`/`?ja=` přesměruje `scripts/presmerovani.php` (JS v `<head>`), `*.php` a zrušené GPX `_redirects` z `build_static.py`.
+- **Nasazení:** push do `main` → `.github/workflows/deploy-cloudflare.yml`; denní data → `update-data.yml` (sestaví a nasadí sama). FTP se už nepoužívá.
+- **Na původním hostingu WEDOS zůstává** jen `jr/` (naskenované jízdní řády, mimo git) a `gtfs-proxy.php` (stahování GTFS pro Action). Obsluhuje je Worker blogu (konkrétnější routy). Před zrušením hostingu je přesunout.
+- Níže popsané věci o `index.php`, MySQL, FTP a `.htaccess` platí jen historicky.
+
 ## Co to je
 Web **„Liberecké linky"** — přehled MHD linek v Liberci a Jablonci n. N.
 - **Hlavní web** (`index.php`): PHP (mysqli, prepared statements), jQuery, server-rendered taby (přehled / historie / pohled řidiče / místopis / fotogalerie). Obsah z **MySQL** (tabulky `texty`, `typy_linek`). Dvojjazyčně **cz/en**.
@@ -36,7 +45,7 @@ python tools/build_data.py     # přepíše mapa-assets/data/*.json
 Datový model: stanice = GTFS `location_type=1` (nástupiště se agregují k rodiči). Barvy linek se generují (GTFS je nemá): tramvaje pevně, busy z HSL palety. Geometrie zjednodušena Douglas-Peuckerem (~4 m).
 
 ## Konvence a úskalí
-- **Auto-deploy:** push do `main` spustí GitHub Action `deploy-ftp.yml` → nahraje na FTP produkce. **Necommitovat/nepushovat bez výslovného pokynu uživatele.**
+- **Auto-deploy:** push do `main` spustí GitHub Action `deploy-cloudflare.yml` → nasadí na Cloudflare. **Necommitovat/nepushovat do `main` bez výslovného pokynu uživatele.**
 - **Cesty k assetům:** přes `$appBasePath` z `config.php` (prázdné = kořen domény; **produkce `/liberecke-linky`** — musí odpovídat reálnému umístění, jinak se rozbijí assety mapy i odkazy). V JS je k dispozici `window.MAPA.base`.
 - `config.php` a `jr/` jsou gitignored (nepatří do commitů).
 - **Lokální běh:** `php -S localhost:8080` z kořene. Vestavěný server **neumí `.htaccess`** → mapu lokálně otevírej jako `/mapa.php` (čistá `/mapa` jede až na produkčním Apache).

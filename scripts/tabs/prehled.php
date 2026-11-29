@@ -23,40 +23,19 @@ if (!preg_match('/^[\p{L}\p{N}\x{267F}]{1,6}$/u', $linkaRaw)) {
 // normalizace písmen na velká (A–Z)
 $linka = ctype_alpha($linkaRaw) ? strtoupper($linkaRaw) : $linkaRaw;
 
-// 2) DB připojení
-$conn = mysqli_connect($dbServer, $dbUzivatel, $dbHeslo, $dbDb);
-if (!$conn) {
-    echo '<p>' . htmlspecialchars($lang['err_db'], ENT_QUOTES, 'UTF-8') . '</p>';
-    return;
-}
-mysqli_set_charset($conn, "utf8");
-
-// 3) Prepared statement
+// 2) Obsah ze souboru obsah/linky/<linka>.md (dřív tabulky texty a typy_linek v MySQL)
 // trasa i zastavky zůstávají česky (názvy zastávek), překládá se jen funkce.
-$funkceCol = ($l === 'en') ? "COALESCE(NULLIF(t.funkce_en, ''), t.funkce)" : "t.funkce";
-$sql = "SELECT t.trasa, t.zastavky, $funkceCol AS funkce, tl.kod AS kategorie
-        FROM texty t LEFT JOIN typy_linek tl ON tl.id = t.typ_linky_id
-        WHERE t.linka = ?";
-$stmt = mysqli_prepare($conn, $sql);
-if (!$stmt) {
-    mysqli_close($conn);
-    echo '<p>' . htmlspecialchars($lang['err_db_prepare'], ENT_QUOTES, 'UTF-8') . '</p>';
-    return;
-}
-mysqli_stmt_bind_param($stmt, "s", $linka);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-
-if (!$result || mysqli_num_rows($result) === 0) {
+$__row = obsah_linka($linka);
+if ($__row === null) {
     echo "<p>{$lang['zalozkanedostupna']}</p>";
-    mysqli_stmt_close($stmt);
-    mysqli_close($conn);
     return;
 }
-
-$t = mysqli_fetch_assoc($result);
-mysqli_stmt_close($stmt);
-mysqli_close($conn);
+$t = [
+    'trasa'     => $__row['trasa'],
+    'zastavky'  => $__row['zastavky'],
+    'funkce'    => obsah_text($__row, 'funkce', $l),
+    'kategorie' => $__row['kod'],
+];
 
 // 4) Výstup
 // Nadpis linky dynamicky ve tvaru "Kategorie číslo: trasa" (kategorie z DB,
@@ -95,11 +74,11 @@ if ($isTrvale) {
 }
 $trasa = htmlspecialchars($titulekLinky, ENT_QUOTES, 'UTF-8');
 
-// Náhled trasy → proklik do interaktivní mapy sítě (/mapa?linka=X).
+// Náhled trasy → proklik do interaktivní mapy sítě (/mapa/?linka=X).
 // Samotný obrázek dokresluje mapa-assets/line-preview.js z GTFS dat;
 // bez JS zůstává funkční textový odkaz. Sloupec `mapa` v DB byl odstraněn (nahrazen náhledem z GTFS).
 $appBase    = isset($appBasePath) ? rtrim((string)$appBasePath, '/') : '';
-$mapaHref   = htmlspecialchars(($appBase === '' ? '' : $appBase) . '/mapa?linka=' . urlencode($linka) . '&ja=' . urlencode($l), ENT_QUOTES, 'UTF-8');
+$mapaHref   = htmlspecialchars(ll_url('mapa', null, $l, ['linka' => $linka]), ENT_QUOTES, 'UTF-8');
 $linkaEsc   = htmlspecialchars($linka, ENT_QUOTES, 'UTF-8');
 $nahledAlt  = htmlspecialchars(sprintf($lang['mapa_nahled_alt'] ?? 'Náhled trasy linky %s', $linka), ENT_QUOTES, 'UTF-8');
 $zobrazTxt  = htmlspecialchars($lang['mapa_zobraz_v_siti'] ?? 'Zobrazit v mapě sítě', ENT_QUOTES, 'UTF-8');

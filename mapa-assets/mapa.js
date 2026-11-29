@@ -7,6 +7,9 @@
 
   var BASE = (window.MAPA && window.MAPA.base) || "";
   var JA = (window.MAPA && window.MAPA.ja) || "";
+  // kořen stránek v daném jazyce: /liberecke-linky nebo /liberecke-linky/en (statický web)
+  var ROOT = BASE + (JA === "en" ? "/en" : "");
+  function lineSlug(s) { return String(s).replace("\u267F", "bezbarierovy-").toLowerCase(); }
   var T = (window.MAPA && window.MAPA.lang) || {};
   var TILE_COLORS = (window.MAPA && window.MAPA.tileColors) || {};
   var TILE_CATS = (window.MAPA && window.MAPA.tileCats) || {};   // linka -> název kategorie (z DB)
@@ -1092,8 +1095,7 @@
       }
     }
 
-    var detailUrl = BASE + "/?linka=" + encodeURIComponent(r.short_name) +
-                    (JA ? "&ja=" + encodeURIComponent(JA) : "") + "#prehled";
+    var detailUrl = ROOT + "/linka/" + encodeURIComponent(lineSlug(r.short_name)) + "/#prehled";
 
     // nadpis podle stavu: provozní „Kategorie [XX]"; akt. mimo provoz „Kategorie [XX]"
     // + závorka „(aktuálně mimo provoz)"; trvale „Linka XX (trvale mimo provoz)";
@@ -1131,8 +1133,7 @@
   function navLinkHtml(r) {
     var nl = (window.MAPA && window.MAPA.navLines) || {};
     if (r.legacy || !Object.prototype.hasOwnProperty.call(nl, r.short_name)) return "";
-    var url = BASE + "/navigace/" + encodeURIComponent(nl[r.short_name]) +
-              (JA && JA !== "cz" ? "?ja=" + encodeURIComponent(JA) : "");
+    var url = ROOT + "/navigace/" + encodeURIComponent(nl[r.short_name]) + "/";
     return '<a class="ms-detaillink" href="' + esc(url) + '">' +
       esc(T.navLink || "Trasa do navigace (GPX)") + " &rarr;</a>";
   }
