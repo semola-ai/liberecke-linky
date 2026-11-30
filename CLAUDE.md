@@ -8,7 +8,7 @@ Web běží jako **statické soubory na Cloudflare** (Worker `tomaskrupicka-link
 - **Sestavení:** `python tools/build_static.py` → `dist/liberecke-linky/` (PHP šablony se renderují přes php-cli, každá stránka zvlášť; `config.web.php` se zkopíruje do `config.php`, když chybí). Lokální náhled: `cd dist && python -m http.server`.
 - **Adresy:** `/liberecke-linky/linka/<slug>/`, angličtina pod `/liberecke-linky/en/…`, mapa `/mapa/`, `/mapa/<rok>/`, navigace `/navigace/<slug>/`, GPX `/navigace/<id>.gpx`. Odkazy skládá `ll_url()` ve `scripts/fce.php` (JS: `ROOT` v `mapa.js`). Staré adresy s `?linka=`/`?ja=` přesměruje `scripts/presmerovani.php` (JS v `<head>`), `*.php` a zrušené GPX `_redirects` z `build_static.py`.
 - **Nasazení:** push do `main` → `.github/workflows/deploy-cloudflare.yml`; denní data → `update-data.yml` (sestaví a nasadí sama). FTP se už nepoužívá.
-- **Na původním hostingu WEDOS zůstává** jen `jr/` (naskenované jízdní řády, mimo git) a `gtfs-proxy.php` (stahování GTFS pro Action). Obsluhuje je Worker blogu (konkrétnější routy). Před zrušením hostingu je přesunout.
+- **Jízdní řády `jr/`** (skeny, mimo git) jsou v R2, obsluhuje je Worker blogu. **GTFS** stahuje Tomášův počítač (DPMLJ blokuje zahraničí, tedy GitHub i Cloudflare) a nahrává na `tomaskrupicka.cz/liberecke-linky/gtfs.zip`, odkud ho bere `update-data.yml` (viz README repa tomaskrupicka-web). `gtfs-proxy.php` na WEDOS už není potřeba.
 - Níže popsané věci o `index.php`, MySQL, FTP a `.htaccess` platí jen historicky.
 
 ## Co to je

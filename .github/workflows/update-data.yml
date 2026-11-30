@@ -4,7 +4,7 @@
 # změní (nový feed), commitne je, sestaví statický web a nasadí ho na Cloudflare.
 # (Push robotem sám nespustí deploy-cloudflare.yml, proto nasazuje tenhle workflow.)
 #
-# Secrets: GTFS_PROXY_URL, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (viz deploy-cloudflare.yml)
+# Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (viz deploy-cloudflare.yml). GTFS z tomaskrupicka.cz/liberecke-linky/gtfs.zip.
 
 name: Update map data
 
@@ -37,16 +37,12 @@ jobs:
 
       - name: Stáhni a rozbal GTFS
         env:
-          # URL proxy na produkčním (českém) serveru – GitHub runner na DPMLJ
-          # přímo nedosáhne (blokace IP). Např. https://…/liberecke-linky/gtfs-proxy.php?key=TOKEN
-          PROXY: ${{ secrets.GTFS_PROXY_URL }}
+          # DPMLJ blokuje přístup ze zahraničí (GitHub i Cloudflare). Feed proto stahuje Tomášův počítač v Česku
+          # a nahrává ho na tomaskrupicka.cz (Worker blogu, R2) – viz README repa tomaskrupicka-web, „GTFS z počítače“.
+          URL: https://tomaskrupicka.cz/liberecke-linky/gtfs.zip
         run: |
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
-          URL="$PROXY"
-          if [ -z "$URL" ]; then
-            echo "::warning::GTFS_PROXY_URL není nastaveno – zkouším přímo DPMLJ (z GitHubu obvykle selže)."
-            URL="http://www.dpmlj.cz/gtfs.zip"
-          fi
+          curl -sI "$URL" | grep -i '^x-nahrano' || true   # kdy počítač feed naposledy nahrál
           ok=
           for i in 1 2 3 4 5; do
             if curl -4 --http1.1 -A "$UA" -sSL --fail \
