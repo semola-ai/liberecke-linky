@@ -2,7 +2,7 @@
 <gpx version="1.1" creator="Liberecké linky (data DPMLJ, GTFS)" xmlns="http://www.topografix.com/GPX/1/1">
 <metadata>
 <name>Linka 99: Broumovská → Nádraží</name>
-<desc>Linka 99: Broumovská → Nádraží. Trasa podle jízdního řádu DPMLJ (GTFS), platnost 2026-11-18 až 2026-12-23. Zastávek 30, délka 17.8 km. Data: DPMLJ a.s., trasa může být zjednodušená – řiďte se dopravním značením.</desc>
+<desc>Linka 99: Broumovská → Nádraží. Trasa podle jízdního řádu DPMLJ (GTFS), platnost 2026-12-01 až 2026-12-19. Zastávek 30, délka 17.8 km. Data: DPMLJ a.s., trasa může být zjednodušená – řiďte se dopravním značením.</desc>
 <link href="https://tomaskrupicka.cz/liberecke-linky/navigace/99"><text>Liberecké linky</text></link>
 </metadata>
 <wpt lat="50.759846" lon="15.063510"><name>1. Broumovská</name><desc>Linka 99, zastávka 1/30</desc><type>Zastávka</type></wpt>

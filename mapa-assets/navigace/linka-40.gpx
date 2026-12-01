@@ -2,13 +2,14 @@
 <gpx version="1.1" creator="Liberecké linky (data DPMLJ, GTFS)" xmlns="http://www.topografix.com/GPX/1/1">
 <metadata>
 <name>Linka 40 – všechny varianty</name>
-<desc>Linka 40, 1 variant tras podle jízdního řádu DPMLJ (GTFS), platnost 2026-11-18 až 2026-12-23. Data: DPMLJ a.s.</desc>
+<desc>Linka 40, 1 variant tras podle jízdního řádu DPMLJ (GTFS), platnost 2026-12-01 až 2026-12-19. Data: DPMLJ a.s.</desc>
 <link href="https://tomaskrupicka.cz/liberecke-linky/navigace/40"><text>Liberecké linky</text></link>
 </metadata>
 <wpt lat="50.765511" lon="15.057374"><name>Fügnerova</name><desc>Linka 40</desc><type>Zastávka</type></wpt>
 <wpt lat="50.769348" lon="15.060575"><name>Šaldovo náměstí</name><desc>Linka 40</desc><type>Zastávka</type></wpt>
 <wpt lat="50.770496" lon="15.062896"><name>Nemocnice</name><desc>Linka 40</desc><type>Zastávka</type></wpt>
 <wpt lat="50.768917" lon="15.066179"><name>Klášterní</name><desc>Linka 40</desc><type>Zastávka</type></wpt>
+<wpt lat="50.768364" lon="15.064281"><name>Poliklinika</name><desc>Linka 40</desc><type>Zastávka</type></wpt>
 <trk><name>Linka 40: Fügnerova → Fügnerova</name><trkseg>
 <trkpt lat="50.766010" lon="15.057890"/>
 <trkpt lat="50.766102" lon="15.058040"/>
@@ -48,9 +49,9 @@
 <trkpt lat="50.770870" lon="15.065750"/>
 <trkpt lat="50.770889" lon="15.066260"/>
 <trkpt lat="50.770950" lon="15.066720"/>
-<trkpt lat="50.771160" lon="15.067810"/>
 <trkpt lat="50.771172" lon="15.067900"/>
 <trkpt lat="50.771149" lon="15.067960"/>
+<trkpt lat="50.771099" lon="15.067990"/>
 <trkpt lat="50.770618" lon="15.068180"/>
 <trkpt lat="50.770500" lon="15.068180"/>
 <trkpt lat="50.770378" lon="15.068000"/>
@@ -58,5 +59,40 @@
 <trkpt lat="50.769001" lon="15.066350"/>
 <trkpt lat="50.768902" lon="15.066200"/>
 <trkpt lat="50.768921" lon="15.066180"/>
+<trkpt lat="50.768791" lon="15.066080"/>
+<trkpt lat="50.768520" lon="15.065760"/>
+<trkpt lat="50.768230" lon="15.065450"/>
+<trkpt lat="50.768108" lon="15.065290"/>
+<trkpt lat="50.768101" lon="15.065120"/>
+<trkpt lat="50.768501" lon="15.064040"/>
+<trkpt lat="50.768490" lon="15.064040"/>
+<trkpt lat="50.768501" lon="15.063980"/>
+<trkpt lat="50.768600" lon="15.063710"/>
+<trkpt lat="50.768711" lon="15.063330"/>
+<trkpt lat="50.769138" lon="15.062160"/>
+<trkpt lat="50.769218" lon="15.062000"/>
+<trkpt lat="50.769299" lon="15.061890"/>
+<trkpt lat="50.770039" lon="15.061120"/>
+<trkpt lat="50.770050" lon="15.060920"/>
+<trkpt lat="50.769981" lon="15.060500"/>
+<trkpt lat="50.769939" lon="15.060430"/>
+<trkpt lat="50.769852" lon="15.060380"/>
+<trkpt lat="50.769131" lon="15.060240"/>
+<trkpt lat="50.769112" lon="15.060220"/>
+<trkpt lat="50.768929" lon="15.060210"/>
+<trkpt lat="50.768791" lon="15.060170"/>
+<trkpt lat="50.768410" lon="15.060100"/>
+<trkpt lat="50.768261" lon="15.060100"/>
+<trkpt lat="50.767899" lon="15.059970"/>
+<trkpt lat="50.767490" lon="15.059620"/>
+<trkpt lat="50.766949" lon="15.059010"/>
+<trkpt lat="50.766640" lon="15.058350"/>
+<trkpt lat="50.766571" lon="15.058250"/>
+<trkpt lat="50.766460" lon="15.058150"/>
+<trkpt lat="50.766338" lon="15.058100"/>
+<trkpt lat="50.766079" lon="15.058160"/>
+<trkpt lat="50.765999" lon="15.058170"/>
+<trkpt lat="50.765961" lon="15.058160"/>
+<trkpt lat="50.765808" lon="15.057980"/>
 </trkseg></trk>
 </gpx>

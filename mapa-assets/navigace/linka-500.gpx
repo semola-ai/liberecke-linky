@@ -2,7 +2,7 @@
 <gpx version="1.1" creator="Liberecké linky (data DPMLJ, GTFS)" xmlns="http://www.topografix.com/GPX/1/1">
 <metadata>
 <name>Linka 500 – všechny varianty</name>
-<desc>Linka 500, 2 variant tras podle jízdního řádu DPMLJ (GTFS), platnost 2026-11-18 až 2026-12-23. Data: DPMLJ a.s.</desc>
+<desc>Linka 500, 2 variant tras podle jízdního řádu DPMLJ (GTFS), platnost 2026-12-01 až 2026-12-19. Data: DPMLJ a.s.</desc>
 <link href="https://tomaskrupicka.cz/liberecke-linky/navigace/500"><text>Liberecké linky</text></link>
 </metadata>
 <wpt lat="50.741039" lon="15.050480"><name>OC Nisa</name><desc>Linka 500</desc><type>Zastávka</type></wpt>

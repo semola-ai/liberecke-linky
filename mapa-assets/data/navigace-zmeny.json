@@ -1,1 +1,107 @@
-[]
+[
+ {
+  "date": "2026-12-01",
+  "line": "15",
+  "id": "15-Harcov-Myslivna-Fugnerova-bez-Brezova-alej",
+  "type": "zastavky",
+  "title": "Harcov Myslivna → Fügnerova (bez Březová alej)"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "15",
+  "id": "15-Harcov-Myslivna-Fugnerova-pres-Brezova-alej",
+  "type": "zastavky",
+  "title": "Harcov Myslivna → Fügnerova (přes Březová alej)"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "19",
+  "id": "19-Skola-Katerinky-Fugnerova",
+  "type": "zastavky",
+  "title": "Škola Kateřinky → Fügnerova"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "20",
+  "id": "20-Fugnerova-Simonovice-bez-Doubi-UCT",
+  "type": "zrusena",
+  "title": "Fügnerova → Šimonovice (bez Doubí - UCT)"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "20",
+  "id": "20-Fugnerova-Simonovice-pres-Doubi-UCT",
+  "type": "zastavky",
+  "title": "Fügnerova → Šimonovice (přes Doubí - UCT)"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "20",
+  "id": "20-Simonovice-Fugnerova-bez-Doubi-UCT",
+  "type": "zastavky",
+  "title": "Šimonovice → Fügnerova (bez Doubí - UCT)"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "20",
+  "id": "20-Simonovice-Fugnerova-pres-Doubi-UCT",
+  "type": "zastavky",
+  "title": "Šimonovice → Fügnerova (přes Doubí - UCT)"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "21",
+  "id": "21-Kraluv-Haj-Kraluv-Haj",
+  "type": "zastavky",
+  "title": "Králův Háj → Králův Háj"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "29",
+  "id": "29-Kunratice-Msenska-Fugnerova",
+  "type": "zastavky",
+  "title": "Kunratice Mšenská → Fügnerova"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "35",
+  "id": "35-Fugnerova-Prum-zona-Jih",
+  "type": "zastavky",
+  "title": "Fügnerova → Prům.zóna Jih"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "35",
+  "id": "35-Prum-zona-Jih-Fugnerova",
+  "type": "zastavky",
+  "title": "Prům.zóna Jih → Fügnerova"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "40",
+  "id": "40-Fugnerova-Fugnerova",
+  "type": "zastavky",
+  "title": "Fügnerova → Fügnerova"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "57",
+  "id": "57-Harcov-kostel-Fugnerova",
+  "type": "zastavky",
+  "title": "Harcov kostel → Fügnerova"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "60",
+  "id": "60-Fugnerova-Simonovice",
+  "type": "zastavky",
+  "title": "Fügnerova → Šimonovice"
+ },
+ {
+  "date": "2026-12-01",
+  "line": "60",
+  "id": "60-Simonovice-Fugnerova",
+  "type": "zastavky",
+  "title": "Šimonovice → Fügnerova"
+ }
+]

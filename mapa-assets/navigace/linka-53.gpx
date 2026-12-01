@@ -2,7 +2,7 @@
 <gpx version="1.1" creator="Liberecké linky (data DPMLJ, GTFS)" xmlns="http://www.topografix.com/GPX/1/1">
 <metadata>
 <name>Linka 53 – všechny varianty</name>
-<desc>Linka 53, 2 variant tras podle jízdního řádu DPMLJ (GTFS), platnost 2026-11-18 až 2026-12-23. Data: DPMLJ a.s.</desc>
+<desc>Linka 53, 2 variant tras podle jízdního řádu DPMLJ (GTFS), platnost 2026-12-01 až 2026-12-19. Data: DPMLJ a.s.</desc>
 <link href="https://tomaskrupicka.cz/liberecke-linky/navigace/53"><text>Liberecké linky</text></link>
 </metadata>
 <wpt lat="50.765511" lon="15.057374"><name>Fügnerova</name><desc>Linka 53</desc><type>Zastávka</type></wpt>

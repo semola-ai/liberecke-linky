@@ -2,7 +2,7 @@
 <gpx version="1.1" creator="Liberecké linky (data DPMLJ, GTFS)" xmlns="http://www.topografix.com/GPX/1/1">
 <metadata>
 <name>Linka 600 – všechny varianty</name>
-<desc>Linka 600, 3 variant tras podle jízdního řádu DPMLJ (GTFS), platnost 2026-11-18 až 2026-12-23. Data: DPMLJ a.s.</desc>
+<desc>Linka 600, 3 variant tras podle jízdního řádu DPMLJ (GTFS), platnost 2026-12-01 až 2026-12-19. Data: DPMLJ a.s.</desc>
 <link href="https://tomaskrupicka.cz/liberecke-linky/navigace/600"><text>Liberecké linky</text></link>
 </metadata>
 <wpt lat="50.777500" lon="15.031055"><name>Globus</name><desc>Linka 600</desc><type>Zastávka</type></wpt>
