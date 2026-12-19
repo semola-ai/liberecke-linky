@@ -131,7 +131,7 @@ $lang['nav_titulek']      = 'Bus route variants for navigation apps (GPX) | Libe
 $lang['nav_popis']        = 'All route variants of Liberec and Jablonec bus lines as GPX files for navigation apps, updated daily from the GTFS timetable.';
 $lang['nav_nadpis']       = 'Bus routes for navigation apps';
 $lang['nav_intro']        = 'Every route variant of each bus line can be downloaded as a GPX file: the actual path from the timetable and the stops in order. Files are refreshed automatically from current DPMLJ data and the link to a variant stays the same. Short-turn trips are covered by the longer variant.';
-$lang['nav_navod']        = 'How to use: on your phone tap “Navigate in Mapy.com” next to a variant. The car route opens in the Mapy.com app and the green button starts navigation. The GPX file shows the exact path and is for the OsmAnd app.';
+$lang['nav_navod']        = 'How to use: on your phone tap “Navigate in Mapy.com” next to a variant. The car route opens in the Mapy.com app and the green button starts navigation. Mapy.com navigates as a car, though, and detours around no-entry signs with an exception for buses. The GPX file in the OsmAnd app follows the line exactly.';
 $lang['nav_platnost']     = 'Data valid %s to %s.';
 $lang['nav_vyber']        = 'Choose a line';
 $lang['nav_zmeny']        = 'Recent variant changes';
@@ -169,12 +169,12 @@ $lang['nav_navod_html'] = <<<'HTML'
 <h3>How to use the GPX file</h3>
 <p>Each variant offers two options: the <strong>Navigate in Mapy.com</strong> button opens the car route directly in the Mapy.com app, and the <strong>GPX</strong> file contains the exact path of the line and its stops in order (for viewing and for OsmAnd).</p>
 <details open>
-  <summary><strong>Mapy.com: navigation</strong> (Android and iPhone, recommended)</summary>
+  <summary><strong>Mapy.com: navigation</strong> (Android and iPhone, simplest)</summary>
   <ol>
     <li>On your phone, tap <strong>Navigate in Mapy.com</strong> next to a variant on this page. The Mapy.com app opens with a planned car route (without the app, the mapy.com website opens).</li>
     <li>Check that car is selected and start navigation with the green arrow button.</li>
     <li>You can save the route to <em>My Maps</em> (or a shared folder) for next time. A saved route opens directly as a car route with navigation. After the variant changes, save it again from the link on this page and delete the old one.</li>
-    <li>Mapy.com plans the car route via at most 15 waypoints placed where the line's path bends. Between them it calculates the way itself, so where cars are not allowed (bus-only passages, bus lanes, turning loops) it may route differently. Follow the line's path there; you can display it from the GPX file for comparison.</li>
+    <li>Mapy.com only plans routes for cars; it has no bus profile and no option to ignore access restrictions. It routes via at most 15 waypoints on the line's path and calculates the way between them as a car would. Where cars may not go (no entry except buses, bus-only passages, bus lanes, turning loops) it therefore detours, zigzags around the waypoints or takes another way. Follow the line's path there. If the line runs through such places, prefer OsmAnd (below), which follows the path exactly.</li>
   </ol>
 </details>
 <details>
@@ -184,13 +184,13 @@ $lang['nav_navod_html'] = <<<'HTML'
     <li>The exact path is saved as a walking “path” and each stop as a separate point. Mapy.com offers no car navigation along it; it serves as a guide on the map.</li>
   </ol>
 </details>
-<details>
-  <summary><strong>OsmAnd: guidance exactly along the track</strong> (Android and iPhone, alternative)</summary>
+<details id="osmand" open>
+  <summary><strong>OsmAnd: guidance exactly along the line</strong> (Android and iPhone, also through bus-only access)</summary>
   <ol>
     <li>Install OsmAnd (Google Play / App Store) and download the offline map of the Liberec Region in the app.</li>
     <li>Tap <strong>Download GPX</strong> on this page and open the file in OsmAnd. If the phone only saves it, open it from Downloads and choose OsmAnd, or in OsmAnd: <em>Menu → My Places → Tracks → Import</em>.</li>
     <li>Tap the track (or pick it from the track list) and choose <strong>Follow track</strong>.</li>
-    <li>Keep <strong>Attach to the roads</strong> switched off. Otherwise the app recalculates the route as a car would and may avoid bus lanes or bus-only passages.</li>
+    <li>Keep <strong>Attach to the roads</strong> switched off. The app then guides exactly along the line from the file and ignores car access restrictions. With it on, it would recalculate the route as a car and, like Mapy.com, detour around bus lanes and bus-only passages.</li>
     <li>Choose whether to be guided to the start of the track or to its nearest point (useful when leaving the depot or joining the route midway).</li>
     <li>Start navigation. Voice prompts follow the shape of the track and may announce ordinary bends too.</li>
   </ol>
@@ -208,6 +208,8 @@ $lang['nav_navod_html'] = <<<'HTML'
 </details>
 HTML;
 $lang['nav_mapy_btn'] = 'Navigate in Mapy.com';
+$lang['nav_mapy_pozn']    = 'Mapy.com navigates as a car: where only public transport may enter (no entry except buses), it may zigzag or take another way. The GPX in OsmAnd follows the line exactly.';
+$lang['nav_mapy_pozn_odkaz'] = 'OsmAnd guide';
 
 // network maps page (plany.php, list in obsah/plany.json)
 $lang['plany_nav']        = 'Network maps';

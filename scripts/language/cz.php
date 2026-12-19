@@ -131,7 +131,7 @@ $lang['nav_titulek']      = 'Trasy autobusových linek do navigace (GPX) | Liber
 $lang['nav_popis']        = 'Všechny varianty tras autobusových linek MHD Liberec a Jablonec n. N. ke stažení jako GPX do navigace, denně aktualizované podle jízdního řádu (GTFS).';
 $lang['nav_nadpis']       = 'Trasy linek do navigace';
 $lang['nav_intro']        = 'Každá varianta trasy autobusové linky je ke stažení jako soubor GPX: skutečná trasa podle jízdního řádu a zastávky v pořadí. Soubory se automaticky obnovují podle aktuálních dat DPMLJ, odkaz na variantu se nemění. Zkrácené spoje jsou zahrnuté v delší variantě.';
-$lang['nav_navod']        = 'Jak na to: u varianty klepněte v telefonu na „Navigovat v Mapy.com“. Trasa autem se otevře v aplikaci Mapy.com a navigaci spustíte zeleným tlačítkem. Soubor GPX slouží k zobrazení přesné trasy a pro aplikaci OsmAnd.';
+$lang['nav_navod']        = 'Jak na to: u varianty klepněte v telefonu na „Navigovat v Mapy.com“. Trasa autem se otevře v aplikaci Mapy.com a navigaci spustíte zeleným tlačítkem. Mapy.com ale navigují jako auto a zákazy vjezdu s výjimkou pro MHD objíždějí. Přesně po trase linky vede soubor GPX v aplikaci OsmAnd.';
 $lang['nav_platnost']     = 'Data platná %s až %s.';
 $lang['nav_vyber']        = 'Vyberte linku';
 $lang['nav_zmeny']        = 'Poslední změny variant';
@@ -169,12 +169,12 @@ $lang['nav_navod_html'] = <<<'HTML'
 <h3>Jak soubor GPX použít</h3>
 <p>U každé varianty jsou dvě možnosti: tlačítko <strong>Navigovat v Mapy.com</strong> otevře trasu autem rovnou v aplikaci Mapy.com, soubor <strong>GPX</strong> obsahuje přesnou trasu linky a zastávky v pořadí (pro zobrazení a pro OsmAnd).</p>
 <details open>
-  <summary><strong>Mapy.com: navigace</strong> (Android i iPhone, doporučeno)</summary>
+  <summary><strong>Mapy.com: navigace</strong> (Android i iPhone, nejjednodušší)</summary>
   <ol>
     <li>Na této stránce v telefonu klepněte u varianty na <strong>Navigovat v Mapy.com</strong>. Otevře se aplikace Mapy.com s naplánovanou trasou autem (bez aplikace se otevře web mapy.com).</li>
     <li>Zkontrolujte, že je zvolené auto, a spusťte navigaci zeleným tlačítkem se šipkou.</li>
     <li>Pro příště si trasu můžete uložit do <em>Moje Mapy</em> (případně do sdílené složky). Uložená trasa se otevírá rovnou jako trasa autem s navigací. Po změně varianty ji uložte znovu z odkazu na této stránce a starou smažte.</li>
-    <li>Mapy.com vedou trasu autem přes nejvýš 15 průjezdních bodů, vybraných v místech, kde se trasa linky láme. Mezi nimi si cestu dopočítají samy, a tak tam, kam auto nesmí (průjezdy „mimo BUS“, buspruhy, otočky), mohou vést jinudy. Tam se řiďte trasou linky. Pro srovnání si ji můžete zobrazit ze souboru GPX.</li>
+    <li>Mapy.com plánují trasu jen pro auto, profil pro autobus ani volbu „ignorovat zákazy vjezdu“ nemají. Trasu vedou přes nejvýš 15 průjezdních bodů na trase linky a mezi nimi si cestu dopočítají jako auto. Tam, kam auto nesmí (zákaz vjezdu s výjimkou pro BUS, průjezdy „mimo BUS“, buspruhy, otočky), proto objíždějí, kličkují kolem bodů nebo vedou jinudy. Tam se řiďte trasou linky. Pokud linka takovými místy projíždí, použijte raději OsmAnd (níže), který vede přesně po trase.</li>
   </ol>
 </details>
 <details>
@@ -184,13 +184,13 @@ $lang['nav_navod_html'] = <<<'HTML'
     <li>Uloží se přesná trasa linky jako „Cesta“ (s ikonou chodce) a každá zastávka jako samostatný bod. Navigaci autem po ní Mapy.com nenabízí, slouží jako vodítko v mapě.</li>
   </ol>
 </details>
-<details>
-  <summary><strong>OsmAnd: vedení přesně po trase</strong> (Android i iPhone, alternativa)</summary>
+<details id="osmand" open>
+  <summary><strong>OsmAnd: vedení přesně po trase linky</strong> (Android i iPhone, i přes zákazy vjezdu pro MHD)</summary>
   <ol>
     <li>Nainstalujte OsmAnd (Google Play / App Store) a v aplikaci si stáhněte offline mapu Libereckého kraje.</li>
     <li>Na této stránce klepněte na <strong>Stáhnout GPX</strong> a soubor otevřete v OsmAnd. Pokud ho telefon jen uloží, otevřete ho ze Stažených souborů a zvolte OsmAnd, nebo v OsmAnd: <em>Menu → Moje místa → Stopy → Importovat</em>.</li>
     <li>Klepněte na trasu (nebo ji vyberte v seznamu stop) a zvolte <strong>Sledovat trasu</strong> (anglicky <em>Follow track</em>).</li>
-    <li>V nastavení sledování nechte volbu <strong>Připojit k silnicím</strong> vypnutou. Jinak by aplikace trasu přepočítala jako pro auto a nemusela by projet buspruhem nebo průjezdem „mimo BUS“.</li>
+    <li>V nastavení sledování nechte volbu <strong>Připojit k silnicím</strong> vypnutou. Aplikace pak vede přesně po trase linky ze souboru a zákazy vjezdu pro auta neřeší. Se zapnutou volbou by trasu přepočítala jako pro auto a stejně jako Mapy.com by objížděla buspruhy a průjezdy „mimo BUS“.</li>
     <li>Zvolte, jestli vás má aplikace navést na začátek trasy, nebo na nejbližší bod (hodí se, když vyjíždíte z vozovny nebo nastupujete do trasy jinde).</li>
     <li>Spusťte navigaci. Hlasové pokyny se řídí tvarem trasy, u trasy bez křižovatkových údajů mohou ohlašovat i běžné zatáčky.</li>
   </ol>
@@ -208,6 +208,8 @@ $lang['nav_navod_html'] = <<<'HTML'
 </details>
 HTML;
 $lang['nav_mapy_btn'] = 'Navigovat v Mapy.com';
+$lang['nav_mapy_pozn']    = 'Mapy.com navigují jako auto: kde smí jen MHD (zákaz vjezdu s výjimkou pro BUS), mohou kličkovat nebo vést jinudy. Přesně po trase linky povede GPX v OsmAnd.';
+$lang['nav_mapy_pozn_odkaz'] = 'Návod pro OsmAnd';
 
 // stránka Plány sítě (plany.php, seznam v obsah/plany.json)
 $lang['plany_nav']        = 'Plány sítě';
