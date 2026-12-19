@@ -1,5 +1,33 @@
 [
  {
+  "date": "2026-12-19",
+  "line": "X2",
+  "id": "X2-Fugnerova-Lidove-sady-ZOO",
+  "type": "nova",
+  "title": "Fügnerova → Lidové sady - ZOO"
+ },
+ {
+  "date": "2026-12-19",
+  "line": "X2",
+  "id": "X2-Lidove-sady-ZOO-Fugnerova",
+  "type": "nova",
+  "title": "Lidové sady - ZOO → Fügnerova"
+ },
+ {
+  "date": "2026-12-19",
+  "line": "X3",
+  "id": "X3-Lidove-sady-ZOO-Nadrazi",
+  "type": "nova",
+  "title": "Lidové sady - ZOO → Nádraží"
+ },
+ {
+  "date": "2026-12-19",
+  "line": "X3",
+  "id": "X3-Nadrazi-Lidove-sady-ZOO",
+  "type": "nova",
+  "title": "Nádraží → Lidové sady - ZOO"
+ },
+ {
   "date": "2026-12-01",
   "line": "15",
   "id": "15-Harcov-Myslivna-Fugnerova-bez-Brezova-alej",

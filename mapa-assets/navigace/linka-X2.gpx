@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Liberecké linky (data DPMLJ, GTFS)" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata>
+<name>Linka X2 – všechny varianty</name>
+<desc>Linka X2, 2 variant tras podle jízdního řádu DPMLJ (GTFS), platnost 2026-12-01 až 2026-12-19. Data: DPMLJ a.s.</desc>
+<link href="https://tomaskrupicka.cz/liberecke-linky/navigace/X2"><text>Liberecké linky</text></link>
+</metadata>
+<wpt lat="50.765511" lon="15.057374"><name>Fügnerova</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<wpt lat="50.769348" lon="15.060575"><name>Šaldovo náměstí</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<wpt lat="50.770908" lon="15.062007"><name>Ulice 5.května</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<wpt lat="50.772495" lon="15.064322"><name>Průmyslová škola</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<wpt lat="50.774094" lon="15.068025"><name>Muzeum - Galerie Lázně</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<wpt lat="50.771713" lon="15.071121"><name>Husova</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<wpt lat="50.772537" lon="15.076513"><name>Technická univerzita</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<wpt lat="50.775898" lon="15.075302"><name>Botanická zahrada</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<wpt lat="50.776360" lon="15.079039"><name>Riegrova</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<wpt lat="50.778172" lon="15.081315"><name>Lidové sady - ZOO</name><desc>Linka X2</desc><type>Zastávka</type></wpt>
+<trk><name>Linka X2: Fügnerova → Lidové sady - ZOO</name><trkseg>
+<trkpt lat="50.765850" lon="15.056910"/>
+<trkpt lat="50.765820" lon="15.056950"/>
+<trkpt lat="50.765759" lon="15.057100"/>
+<trkpt lat="50.765739" lon="15.057250"/>
+<trkpt lat="50.765751" lon="15.057400"/>
+<trkpt lat="50.765831" lon="15.057560"/>
+<trkpt lat="50.766071" lon="15.057840"/>
+<trkpt lat="50.766541" lon="15.058220"/>
+<trkpt lat="50.766682" lon="15.058460"/>
+<trkpt lat="50.766781" lon="15.058800"/>
+<trkpt lat="50.766850" lon="15.058950"/>
+<trkpt lat="50.767078" lon="15.059230"/>
+<trkpt lat="50.767780" lon="15.059910"/>
+<trkpt lat="50.768021" lon="15.060040"/>
+<trkpt lat="50.768242" lon="15.060110"/>
+<trkpt lat="50.769871" lon="15.060430"/>
+<trkpt lat="50.769989" lon="15.060490"/>
+<trkpt lat="50.770142" lon="15.060630"/>
+<trkpt lat="50.770248" lon="15.060830"/>
+<trkpt lat="50.770618" lon="15.061650"/>
+<trkpt lat="50.770882" lon="15.062110"/>
+<trkpt lat="50.771641" lon="15.063120"/>
+<trkpt lat="50.772049" lon="15.063800"/>
+<trkpt lat="50.772572" lon="15.064420"/>
+<trkpt lat="50.772560" lon="15.064440"/>
+<trkpt lat="50.772572" lon="15.064420"/>
+<trkpt lat="50.773022" lon="15.064960"/>
+<trkpt lat="50.773102" lon="15.065090"/>
+<trkpt lat="50.773190" lon="15.065270"/>
+<trkpt lat="50.773979" lon="15.067740"/>
+<trkpt lat="50.773991" lon="15.067730"/>
+<trkpt lat="50.774040" lon="15.067870"/>
+<trkpt lat="50.774090" lon="15.068050"/>
+<trkpt lat="50.774010" lon="15.068100"/>
+<trkpt lat="50.773102" lon="15.068840"/>
+<trkpt lat="50.771549" lon="15.070070"/>
+<trkpt lat="50.771690" lon="15.071010"/>
+<trkpt lat="50.771660" lon="15.071030"/>
+<trkpt lat="50.771679" lon="15.071160"/>
+<trkpt lat="50.771729" lon="15.071270"/>
+<trkpt lat="50.772491" lon="15.076210"/>
+<trkpt lat="50.772480" lon="15.076320"/>
+<trkpt lat="50.772530" lon="15.076630"/>
+<trkpt lat="50.772560" lon="15.076620"/>
+<trkpt lat="50.772621" lon="15.077000"/>
+<trkpt lat="50.772629" lon="15.077300"/>
+<trkpt lat="50.772598" lon="15.077650"/>
+<trkpt lat="50.772640" lon="15.077690"/>
+<trkpt lat="50.772678" lon="15.077770"/>
+<trkpt lat="50.772751" lon="15.078530"/>
+<trkpt lat="50.772861" lon="15.079390"/>
+<trkpt lat="50.772900" lon="15.079810"/>
+<trkpt lat="50.772930" lon="15.080820"/>
+<trkpt lat="50.772968" lon="15.081030"/>
+<trkpt lat="50.773048" lon="15.081270"/>
+<trkpt lat="50.773331" lon="15.081890"/>
+<trkpt lat="50.773739" lon="15.081360"/>
+<trkpt lat="50.773998" lon="15.080940"/>
+<trkpt lat="50.774109" lon="15.080600"/>
+<trkpt lat="50.774212" lon="15.080170"/>
+<trkpt lat="50.774311" lon="15.079910"/>
+<trkpt lat="50.774700" lon="15.079140"/>
+<trkpt lat="50.774899" lon="15.078630"/>
+<trkpt lat="50.775379" lon="15.075880"/>
+<trkpt lat="50.775848" lon="15.075720"/>
+<trkpt lat="50.775928" lon="15.075720"/>
+<trkpt lat="50.775959" lon="15.075740"/>
+<trkpt lat="50.775982" lon="15.075790"/>
+<trkpt lat="50.775982" lon="15.075860"/>
+<trkpt lat="50.775909" lon="15.076210"/>
+<trkpt lat="50.775902" lon="15.076540"/>
+<trkpt lat="50.776138" lon="15.078430"/>
+<trkpt lat="50.776180" lon="15.078590"/>
+<trkpt lat="50.776421" lon="15.079230"/>
+<trkpt lat="50.776409" lon="15.079240"/>
+<trkpt lat="50.776531" lon="15.079580"/>
+<trkpt lat="50.776588" lon="15.079870"/>
+<trkpt lat="50.776791" lon="15.081330"/>
+<trkpt lat="50.776829" lon="15.081480"/>
+<trkpt lat="50.776890" lon="15.081600"/>
+<trkpt lat="50.776939" lon="15.081650"/>
+<trkpt lat="50.777061" lon="15.081690"/>
+<trkpt lat="50.777191" lon="15.081650"/>
+<trkpt lat="50.777451" lon="15.081520"/>
+</trkseg></trk>
+<trk><name>Linka X2: Lidové sady - ZOO → Fügnerova</name><trkseg>
+<trkpt lat="50.777592" lon="15.081390"/>
+<trkpt lat="50.777088" lon="15.081640"/>
+<trkpt lat="50.777000" lon="15.081620"/>
+<trkpt lat="50.776951" lon="15.081590"/>
+<trkpt lat="50.776878" lon="15.081500"/>
+<trkpt lat="50.776821" lon="15.081270"/>
+<trkpt lat="50.776588" lon="15.079680"/>
+<trkpt lat="50.776562" lon="15.079560"/>
+<trkpt lat="50.776218" lon="15.078570"/>
+<trkpt lat="50.776169" lon="15.078280"/>
+<trkpt lat="50.776039" lon="15.077260"/>
+<trkpt lat="50.775951" lon="15.076420"/>
+<trkpt lat="50.775959" lon="15.076180"/>
+<trkpt lat="50.776020" lon="15.075890"/>
+<trkpt lat="50.776020" lon="15.075780"/>
+<trkpt lat="50.776009" lon="15.075720"/>
+<trkpt lat="50.775982" lon="15.075680"/>
+<trkpt lat="50.775902" lon="15.075650"/>
+<trkpt lat="50.775551" lon="15.075780"/>
+<trkpt lat="50.775471" lon="15.075830"/>
+<trkpt lat="50.775410" lon="15.075880"/>
+<trkpt lat="50.775341" lon="15.076010"/>
+<trkpt lat="50.775299" lon="15.076170"/>
+<trkpt lat="50.774940" lon="15.078380"/>
+<trkpt lat="50.774780" lon="15.078880"/>
+<trkpt lat="50.774601" lon="15.079340"/>
+<trkpt lat="50.774361" lon="15.079750"/>
+<trkpt lat="50.774189" lon="15.080160"/>
+<trkpt lat="50.774109" lon="15.080570"/>
+<trkpt lat="50.774040" lon="15.080820"/>
+<trkpt lat="50.773941" lon="15.081030"/>
+<trkpt lat="50.773750" lon="15.081340"/>
+<trkpt lat="50.773369" lon="15.081830"/>
+<trkpt lat="50.773319" lon="15.081820"/>
+<trkpt lat="50.773129" lon="15.081410"/>
+<trkpt lat="50.773010" lon="15.081110"/>
+<trkpt lat="50.772949" lon="15.080770"/>
+<trkpt lat="50.772930" lon="15.080530"/>
+<trkpt lat="50.772911" lon="15.079690"/>
+<trkpt lat="50.772888" lon="15.079410"/>
+<trkpt lat="50.772758" lon="15.078510"/>
+<trkpt lat="50.772701" lon="15.077840"/>
+<trkpt lat="50.772640" lon="15.077600"/>
+<trkpt lat="50.772659" lon="15.077330"/>
+<trkpt lat="50.772652" lon="15.077060"/>
+<trkpt lat="50.772640" lon="15.076890"/>
+<trkpt lat="50.772560" lon="15.076380"/>
+<trkpt lat="50.772572" lon="15.076380"/>
+<trkpt lat="50.772518" lon="15.076210"/>
+<trkpt lat="50.772411" lon="15.075550"/>
+<trkpt lat="50.771839" lon="15.071800"/>
+<trkpt lat="50.771820" lon="15.071530"/>
+<trkpt lat="50.771770" lon="15.071210"/>
+<trkpt lat="50.771721" lon="15.071240"/>
+<trkpt lat="50.771549" lon="15.070070"/>
+<trkpt lat="50.773102" lon="15.068840"/>
+<trkpt lat="50.774010" lon="15.068100"/>
+<trkpt lat="50.774090" lon="15.068050"/>
+<trkpt lat="50.774181" lon="15.068330"/>
+<trkpt lat="50.774212" lon="15.068320"/>
+<trkpt lat="50.773708" lon="15.066810"/>
+<trkpt lat="50.773239" lon="15.065320"/>
+<trkpt lat="50.773079" lon="15.064970"/>
+<trkpt lat="50.772430" lon="15.064210"/>
+<trkpt lat="50.772411" lon="15.064170"/>
+<trkpt lat="50.772209" lon="15.063960"/>
+<trkpt lat="50.772049" lon="15.063760"/>
+<trkpt lat="50.771980" lon="15.063660"/>
+<trkpt lat="50.771660" lon="15.063070"/>
+<trkpt lat="50.771332" lon="15.062660"/>
+<trkpt lat="50.771221" lon="15.062490"/>
+<trkpt lat="50.770882" lon="15.062050"/>
+<trkpt lat="50.770519" lon="15.061380"/>
+<trkpt lat="50.770500" lon="15.061340"/>
+<trkpt lat="50.770512" lon="15.061330"/>
+<trkpt lat="50.770451" lon="15.061220"/>
+<trkpt lat="50.770279" lon="15.060800"/>
+<trkpt lat="50.770161" lon="15.060590"/>
+<trkpt lat="50.770020" lon="15.060450"/>
+<trkpt lat="50.769890" lon="15.060390"/>
+<trkpt lat="50.768169" lon="15.060030"/>
+<trkpt lat="50.767929" lon="15.059920"/>
+<trkpt lat="50.767761" lon="15.059800"/>
+<trkpt lat="50.767159" lon="15.059250"/>
+<trkpt lat="50.766930" lon="15.058990"/>
+<trkpt lat="50.766861" lon="15.058870"/>
+<trkpt lat="50.766689" lon="15.058380"/>
+<trkpt lat="50.766571" lon="15.058190"/>
+<trkpt lat="50.766151" lon="15.057830"/>
+<trkpt lat="50.765888" lon="15.057510"/>
+<trkpt lat="50.765831" lon="15.057400"/>
+<trkpt lat="50.765808" lon="15.057290"/>
+<trkpt lat="50.765800" lon="15.057220"/>
+<trkpt lat="50.765831" lon="15.057040"/>
+<trkpt lat="50.766251" lon="15.056210"/>
+</trkseg></trk>
+</gpx>

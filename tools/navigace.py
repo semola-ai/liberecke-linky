@@ -40,6 +40,22 @@ BUS_ROUTE_TYPES = {"3", "11", "700", "704", "715"}   # bus/trolejbus (tramvaje n
 # Linky bez pevné trasy – poptávková doprava (např. „Poptávková doprava oblast Puškinova“)
 # jezdí podle objednávek, varianta trasy pro navigaci nedává smysl.
 EXCLUDE_LINE_RE = re.compile(r"popt[aá]vk", re.IGNORECASE)
+# Výjimka z „jen autobusy“: náhradní autobusová doprava za tramvaj. DPMLJ ji v GTFS vede jako tramvajovou
+# linku (route_type 0) s písmenem X (výluková linka, např. X2, X3 za tramvaj Lidové sady – Fügnerova),
+# ale jezdí po silnici, takže řidič navigaci potřebuje. Zachytí i název s „náhradní doprava“ / „NAD“.
+NAD_LINE_RE = re.compile(r"^X\d|n[aá]hradn[ií]|\bNAD\b", re.IGNORECASE)
+
+
+def nav_route(r):
+    """Patří linka do navigace? Autobusy a náhradní doprava za tramvaj, bez poptávkové dopravy."""
+    if not r:
+        return False
+    names = r.get("route_short_name", "") + " " + r.get("route_long_name", "")
+    if EXCLUDE_LINE_RE.search(names):
+        return False
+    if r.get("route_type") in BUS_ROUTE_TYPES:
+        return True
+    return bool(NAD_LINE_RE.search(r.get("route_short_name", "")) or NAD_LINE_RE.search(r.get("route_long_name", "")))
 
 
 # ---------------------------------------------------------------- pomocné
@@ -291,9 +307,7 @@ def build_navigation(out_data, out_gpx, routes, trips, seq_by_trip, station_of, 
     long_name = {}
     for t in trips:
         r = route_by_id.get(t["route_id"])
-        if not r or r.get("route_type") not in BUS_ROUTE_TYPES:
-            continue
-        if EXCLUDE_LINE_RE.search(r.get("route_short_name", "") + " " + r.get("route_long_name", "")):
+        if not nav_route(r):
             continue
         seq = []
         for _, sid, dep in seq_by_trip.get(t["trip_id"], []):
