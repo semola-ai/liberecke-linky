@@ -297,6 +297,7 @@ $legend = array_values(array_filter($legend, static function ($it) use (&$seenLe
         <a<?= $isSnapshot ? '' : ' class="current"' ?> href="<?= $esc($navHref('mapa')) ?>"><?= $esc($lang['mapa_nav'] ?? 'Interaktivní mapa') ?></a>
         <a href="<?= $esc($navHref('navigace')) ?>"><?= $esc($lang['nav_nav'] ?? 'Navigace') ?></a>
         <a href="<?= $esc($navHref('plany')) ?>"><?= $esc($lang['plany_nav'] ?? 'Plány sítě') ?></a>
+        <a href="<?= $esc($navHref('kody')) ?>"><?= $esc($lang['kody_nav'] ?? 'Kódy Apex') ?></a>
         <?php if ($snapRoky): ?>
         <details class="nadpis-drop<?= $isSnapshot ? ' is-current' : '' ?>">
           <summary><?= $esc($isSnapshot ? $snapRok : ($lang['mapa_snap_nav'] ?? 'Historie')) ?></summary>

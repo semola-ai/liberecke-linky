@@ -1,0 +1,15 @@
+/* Stránka Kódy Apex (kody.php) – doplněk k navigace.css a plany.css */
+.kody-main section { scroll-margin-top: 12px; }
+.kody-main h3 { margin-top: 32px; }
+.kody-skupina { border: 1px solid #d5dee6; border-radius: 6px; margin: 0 0 10px; background: #fff; }
+.kody-skupina summary { cursor: pointer; padding: 10px 14px; font-weight: bold; color: #23475f; }
+.kody-skupina summary:hover { background: #f4f8fb; }
+.kody-skupina[open] summary { border-bottom: 1px solid #d5dee6; }
+.kody-skupina .kody-tab { margin: 0; border: 0; }
+.kody-tab { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 15px; background: #fff; border: 1px solid #d5dee6; }
+.kody-tab th, .kody-tab td { padding: 6px 12px; text-align: left; border-bottom: 1px solid #e6ecf1; vertical-align: top; }
+.kody-tab th { background: #eef4f8; color: #23475f; }
+.kody-tab td:first-child, .kody-tab th:first-child { width: 5em; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: bold; }
+.kody-tab tbody tr:nth-child(even) { background: #f8fafb; }
+.kody-tab tbody tr:hover { background: #eef4f8; }
+@media (max-width: 480px) { .kody-tab { font-size: 14px; } .kody-tab th, .kody-tab td { padding: 5px 8px; } }

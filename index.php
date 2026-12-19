@@ -133,6 +133,7 @@ if ($selLinka !== null) {
         <a href="<?= $esc(ll_url('mapa', null, $l, ['linka' => $selLinka])) ?>"><?= htmlspecialchars($lang['mapa_nav'] ?? 'Interaktivní mapa', ENT_QUOTES, 'UTF-8') ?></a>
         <a href="<?= $esc(ll_url('navigace', null, $l)) ?>"><?= htmlspecialchars($lang['nav_nav'] ?? 'Navigace', ENT_QUOTES, 'UTF-8') ?></a>
         <a href="<?= $esc(ll_url('plany', null, $l)) ?>"><?= $esc($lang['plany_nav'] ?? 'Plány sítě') ?></a>
+        <a href="<?= $esc(ll_url('kody', null, $l)) ?>"><?= $esc($lang['kody_nav'] ?? 'Kódy Apex') ?></a>
       </span>
     </div>
 

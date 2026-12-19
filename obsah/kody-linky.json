@@ -1,0 +1,14 @@
+{
+  "_popis": "Kódy linek pro Apex DPMLJ (dřív tabulka lines2). Vyplňuje se ručně, pořadí = pořadí na stránce.",
+  "linky": [
+  {"kod": "500", "linka": "500"},
+  {"kod": "600", "linka": "600"},
+  {"kod": "603", "linka": "Symbol invalidy"},
+  {"kod": "809", "linka": "L (autoškola)"},
+  {"kod": "888", "linka": "Symbol šipky pro NAD"},
+  {"kod": "889", "linka": "Symbol dětí"},
+  {"kod": "900", "linka": "X"},
+  {"kod": "9nn", "linka": "Xnn (901 => X1; 915 => X15 atd.)"},
+  {"kod": "nn", "linka": "nn (03 => 3; 78 => 78 atd.)"}
+  ]
+}
