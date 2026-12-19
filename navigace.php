@@ -202,6 +202,7 @@ usort($sortedLines, static function ($a, $b) {
         <?php if (!empty($v['mapy'])): ?><a class="nav-btn" href="<?= $esc($v['mapy']) ?>" target="_blank" rel="noopener"><?= $esc($t('nav_mapy_btn', 'Navigovat v Mapy.com')) ?></a><?php endif; ?>
         <a class="nav-btn nav-btn-sec" href="<?= $esc($asset('navigace/' . $v['id'] . '.gpx')) ?>" download><?= $esc($t('nav_stahnout', 'Stáhnout GPX')) ?></a>
       </p>
+      <?php if (!empty($v['mapy'])): ?><p class="nav-mapy-pozn"><?= $esc($t('nav_mapy_pozn')) ?> <a href="#osmand"><?= $esc($t('nav_mapy_pozn_odkaz', 'Návod pro OsmAnd')) ?> &darr;</a></p><?php endif; ?>
       <details>
         <summary><?= $esc($t('nav_zastavky', 'Zastávky')) ?></summary>
         <ol class="nav-stops">

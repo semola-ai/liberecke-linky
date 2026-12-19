@@ -54,3 +54,5 @@
   .nav-qr { display: none; }           /* QR je pro přenos z počítače do telefonu */
   .nav-stops { columns: 1; }
 }
+.nav-mapy-pozn { margin: 6px 0 4px; font-size: 13px; color: #6b7d8c; }
+.nav-guide details:target, .nav-guide details#osmand:target { border-color: #00a186; box-shadow: 0 0 0 2px rgba(0,161,134,.25); }
