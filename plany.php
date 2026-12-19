@@ -92,6 +92,7 @@ $__roky = [];   // první karta daného roku dostane kotvu #r<rok> (odkazy z his
         <a href="<?= $esc($href('mapa')) ?>"><?= $esc($t('mapa_nav', 'Živá mapa')) ?></a>
         <a href="<?= $esc($href('navigace')) ?>"><?= $esc($t('nav_nav', 'Navigace')) ?></a>
         <a class="current" href="<?= $esc($href('plany')) ?>"><?= $esc($t('plany_nav', 'Plány sítě')) ?></a>
+        <a href="<?= $esc($href('kody')) ?>"><?= $esc($t('kody_nav', 'Kódy Apex')) ?></a>
       </span>
     </div>
     <div id="menu">

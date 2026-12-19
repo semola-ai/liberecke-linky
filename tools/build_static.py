@@ -40,6 +40,7 @@ def pages():
         for y in years:
             yield 'mapa.php', f'{pre}/mapa/{y}/', {'ja': ja, 'rok': y}
         yield 'plany.php', pre + '/plany/', {'ja': ja}
+        yield 'kody.php', pre + '/kody/', {'ja': ja}
         yield 'navigace.php', pre + '/navigace/', {'ja': ja}
         for sn, L in nav.get('lines', {}).items():
             yield 'navigace.php', f"{pre}/navigace/{L.get('slug') or sn}/", {'ja': ja, 'linka': L.get('slug') or sn}
